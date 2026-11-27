@@ -1,0 +1,188 @@
+# 📖 BITÁCORA — Proyecto Hotel PMS Frontend (Obsidian Hospitality OS)
+
+> **Propósito:** Este documento registra el estado exacto del proyecto frontend en cada sesión de trabajo. Al iniciar una nueva sesión, el usuario pega este archivo a la IA para que se ubique de inmediato y continúe sin perder contexto.
+
+---
+
+## 🗓️ Última actualización
+
+**Fecha:** 26 de noviembre de 2026
+**Sesión:** Creación de la estructura documental base del frontend independiente
+**Duración:** Sesión inicial de gobernanza
+
+---
+
+## 👤 Usuario
+
+- **Nombre:** Carlos Javier
+- **Nivel:** Principiante en programación
+- **Rol:** Estudiante / Desarrollador junior
+- **Rol de la IA:** Maestra experta que guía paso a paso con explicaciones sencillas (nivel niño de 12 años)
+
+---
+
+## 🎯 Contexto del Proyecto
+
+**Qué es:** Frontend web del PMS + CRM para un hotel boutique de 50 habitaciones, con restaurante, bar y auditorio para eventos, bajo el diseño "Obsidian Hospitality OS".
+
+**Stack confirmado:**
+- Frontend: React 19 + TypeScript + Vite 8 + Tailwind CSS v4 + TanStack Query v5 + React Router v7.
+- Backend (externo, ya completado): Java 21 + Spring Boot en `http://localhost:9090` (Fases 0–12, 81 tests verdes, migraciones V1–V23).
+- Build: `npm run build` (`tsc -b && vite build`), `npm run lint`.
+- OS: Windows 11.
+- IDE: VSCode con OpenCode configurado.
+
+**Repositorio:** independiente (`hotel-pms-frontend`), separado del backend (`hotel-pms`).
+
+---
+
+## ⚠️ REGLA DE ORO (innegociable)
+
+Toda intervención debe ser **QUIRÚRGICA Y MÍNIMA**. Lo que funciona NO se toca.
+1. LEE el archivo completo antes de editar.
+2. ANÁLISIS DE IMPACTO obligatorio antes de ejecutar.
+3. PLANIFICA y ESPERA aprobación explícita.
+4. DIFF MÍNIMO. Prohibido reformatear o "mejorar" sin pedido.
+5. UNA TAREA = UN OBJETIVO. Reporta problemas, no los arregles sin permiso.
+6. **NUNCA hacer `git commit` sin aprobación explícita previa tras verificar pruebas y compilación.**
+
+---
+
+## 📊 Estado de Fases
+
+| Fase | Descripción | Estado |
+|------|-------------|--------|
+| **0** | Gobernanza y Base Técnica | 🟡 EN CURSO (documentación creada) |
+| **1** | Auth, Layout Obsidian y Dashboard Bento | ⬜ PENDIENTE |
+| **2** | Habitaciones, Huéspedes/TRA y Reservas | ⬜ PENDIENTE |
+| **3** | Folios, Cargos/Split, Pagos y Facturación | ⬜ PENDIENTE |
+| **4** | Caja y Restaurante/Bar | ⬜ PENDIENTE |
+| **5** | Auditorios y CRM Core/Marketing | ⬜ PENDIENTE |
+| **6** | Night Audit, Reportes y Usuarios | ⬜ PENDIENTE |
+| **7** | Integración E2E contra :9090 y cierre | ⬜ PENDIENTE |
+
+### Detalle Fase 0:
+- [x] Tarea 1: Crear documentación base (AGENTS.md, PROJECT.md, BUSINESS_RULES.md, TASKS.md, BITACORA.md, INFORME_PROYECTO.md).
+- [ ] Tarea 2: Configurar proxy de Vite `/api -> http://localhost:9090`.
+- [ ] Tarea 3: Definir tokens de diseño Obsidian en `src/index.css`.
+- [ ] Tarea 4: Instalar fuentes (Plus Jakarta Sans, JetBrains Mono) y `.tabular-nums`.
+- [ ] Tarea 5: Cliente HTTP centralizado con parseo de `ErrorResponse`.
+- [ ] Tarea 6: Configurar TanStack Query y React Router.
+- [ ] Tarea 7: Configurar ESLint/Prettier.
+- [ ] Tarea 8: Commit atómico de cierre de Fase 0.
+
+---
+
+## 🏗️ Estructura actual del repositorio
+
+**Rama actual:** (sin commits aún, repositorio independiente recién inicializado)
+**Working tree:** limpio ✅ (sin cambios en `src/`)
+
+```
+hotel-pms-frontend/
+├── AGENTS.md
+├── docs/
+│   ├── PROJECT.md
+│   ├── BUSINESS_RULES.md
+│   ├── TASKS.md
+│   ├── BITACORA.md
+│   └── INFORME_PROYECTO.md
+├── src/
+│   ├── App.css
+│   ├── App.tsx
+│   ├── index.css
+│   ├── main.tsx
+│   └── assets/
+├── public/
+├── package.json
+├── vite.config.ts
+├── tsconfig*.json
+├── eslint.config.js
+├── index.html
+└── node_modules/
+```
+
+---
+
+## 🧠 Decisiones técnicas clave tomadas
+
+| Decisión | Razón |
+|----------|-------|
+| **Repositorio frontend independiente** | Desacoplar del backend; el backend ya está completo y estable (Fases 0–12). |
+| **Proxy de Vite `/api -> :9090`** | El backend no tiene CORS; el proxy evita problemas de origen cruzado en desarrollo. |
+| **Tailwind CSS v4** | Ya instalado (`@tailwindcss/vite`); tokens vía `@theme` en CSS. |
+| **Dinero como `string`** | Evitar errores de precisión flotante de JavaScript; cálculos autoritativos en backend. |
+| **Fuentes Plus Jakarta Sans + JetBrains Mono** | Identidad visual "Obsidian Hospitality OS"; JetBrains Mono para montos (`.tabular-nums`). |
+| **No modificar `src/`, `package.json`, `vite.config.ts` sin aprobación** | Regla de Oro: cambios quirúrgicos con análisis de impacto. |
+
+---
+
+## 🚀 Punto exacto donde quedamos
+
+**La última acción completada:**
+- Estructura documental base creada (AGENTS.md + 5 docs en `docs/`).
+- Working tree limpio (sin tocar `src/`, `package.json`, `vite.config.ts`).
+
+**La siguiente acción a ejecutar (Fase 0, Tarea 2):**
+1. Proponer y esperar aprobación para modificar `vite.config.ts` agregando el proxy `/api -> http://localhost:9090`.
+2. Verificar que el backend esté corriendo en `:9090`.
+3. Probar una llamada `GET /api/rooms` a través del proxy.
+
+**⚠️ Nota:** No se ha ejecutado `git commit` ni se ha modificado código fuente.
+
+---
+
+## 📌 Convenciones establecidas
+
+### Commits:
+- Formato: `tipo(alcance): descripción` en español.
+- Tipos usados: `docs`, `feat`, `fix`, `chore`, `refactor`, `test`.
+- Alcances usados: `proyecto`, `auth`, `rooms`, `guests`, `reservations`, `folios`, `payments`, `cashier`, `invoices`, `restaurant`, `auditoriums`, `crm`, `nightaudit`, `reports`, `users`.
+
+### Archivos:
+- Documentación y commits en **español**.
+- Identificadores de código (variables, componentes, tipos) en **inglés**.
+- Paquetes/módulos frontend: `src/features/<dominio>/`.
+
+### Reglas de negocio:
+- Dinero: `string` (o centavos) en frontend; `BigDecimal`/`DECIMAL(12,2)` en backend.
+- Fechas: ISO `YYYY-MM-DD` en transporte; presentación local (`America/Bogota`).
+- DTOs tipados espejo del backend; entidades nunca se exponen.
+- Errores con `ErrorResponse` centralizado.
+- Todo flujo DIAN/email/campañas CRM marcado con badge `[SIMULADO]`.
+
+---
+
+## 🎓 Cómo retomar la próxima sesión
+
+**Paso 1:** Abrir VSCode en la carpeta `hotel-pms-frontend`.
+
+**Paso 2:** Pegar este mensaje a la IA:
+
+> "Hola, retomamos el proyecto hotel-pms-frontend. Aquí está la bitácora: [pegar contenido de docs/BITACORA.md]. Continuamos con la Fase 0, Tarea 2: configurar el proxy de Vite."
+
+**Paso 3:** La IA leerá la bitácora, se ubicará, y propondrá el cambio en `vite.config.ts` esperando aprobación.
+
+---
+
+## 📝 Notas para la próxima sesión
+
+- Verificar que el backend esté corriendo en `http://localhost:9090` (proyecto `hotel-pms`).
+- No modificar `src/`, `package.json` ni `vite.config.ts` sin aprobación explícita.
+- Actualizar `docs/TASKS.md` y `docs/INFORME_PROYECTO.md` al cerrar cada fase.
+- Al finalizar Fase 0, hacer commit atómico `chore(proyecto): base técnica del frontend` tras aprobación.
+
+---
+
+## 🏁 Resumen de logros de esta sesión
+
+✅ Repositorio frontend independiente con documentación completa (AGENTS.md + 5 docs en `docs/`).
+✅ Regla de Oro y convenciones innegociables definidas para el frontend.
+✅ Roadmap del frontend en 7 fases con criterios de aceptación.
+✅ Contrato de reglas de negocio del backend reflejado para la UI.
+✅ Bitácora e informe ejecutivo inicial creados.
+✅ Sin modificaciones en `src/`, `package.json` ni `vite.config.ts`.
+
+---
+
+*Documento generado por la IA maestra experta para Carlos Javier. Actualizar al final de cada sesión de trabajo.*

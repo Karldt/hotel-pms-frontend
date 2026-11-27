@@ -170,3 +170,15 @@ Solo `ADMIN`, `MANAGER`, `SUPERVISOR` pueden ver el log de auditoría completo. 
 - **Roadmap del frontend**: `docs/TASKS.md`.
 - **Bitácora de sesiones**: `docs/BITACORA.md`.
 - **Informe ejecutivo vivo**: `docs/INFORME_PROYECTO.md`.
+
+---
+
+## Protocolo Imperativo de Control de Versiones y Respaldo en GitHub
+
+> Este protocolo es OBLIGATORIO para el agente. Debe cumplirse sin excepción en toda intervención que modifique el repositorio.
+
+1. **Repositorio oficial**: `https://github.com/Karldt/hotel-pms-frontend.git` (rama principal: `master`).
+2. **Regla de Oro (Gate de Calidad)**: NUNCA ejecutes `git commit` ni `git push` sobre código sin probar o con errores. Únicamente después de ejecutar las pruebas correspondientes (verificación de tipos TypeScript y construcción `npm run build`, linter `npm run lint` y validación visual/funcional en navegador de los cambios realizados) y confirmar que todo funciona perfectamente sin errores, procederás a preservar los cambios.
+3. **Auditoría previa**: Antes de confirmar cambios, ejecuta `git status` para verificar que no se incluyan variables privadas (`.env`), ni carpetas excluidas (`node_modules/`, `dist/`).
+4. **Preservación automática tras validación**: Una vez superadas todas las pruebas al 100%, ejecuta `git add .`, crea un commit atómico usando Conventional Commits en español (`feat:`, `fix:`, `docs:`, `refactor:`, `chore:`) y ejecuta `git push` hacia `origin master` para respaldar el trabajo funcional en GitHub.
+5. **Prohibición de comandos destructivos**: Nunca uses `git push --force` ni `git reset --hard` sin autorización explícita.

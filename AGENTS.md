@@ -41,6 +41,9 @@ Toda intervención debe ser QUIRÚRGICA Y MÍNIMA. Lo que funciona NO se toca. A
 - **Distintivo `[SIMULADO]`** en flujos DIAN (facturación electrónica), envío de email y campañas CRM (UI badge visible).
 - **Respeto estricto de los 7 roles**: ocultar/deshabilitar acciones según rol; el backend es la autoridad final y puede devolver 403.
 - **Commits**: `tipo(alcance): descripción en español` (ej. `feat(guests): crear formulario de huésped con validación ESCNNA`).
+- **Responsividad**: toda pantalla debe cumplir mobile/tablet/desktop según `docs/DISENO_VISUAL_FRONTEND.md` §4 (sidebar colapsable, Bento Grid adaptable, tablas con scroll horizontal).
+- **CRM**: campañas/canales y destinatarios (`PENDING`/`SENT`/`FAILED`) visibles con badge `[SIMULADO]`; KPIs CRM (top spenders, VIP count, revenue by segment) en Bento Grid.
+- **No alterar Backend ni contratos REST**: no modificar endpoints, payloads ni códigos HTTP; consumir tal cual; cualquier cambio requiere análisis de impacto y aprobación explícita (ver checklist en `docs/DISENO_VISUAL_FRONTEND.md` §7).
 
 ## Definición de HECHO (cada tarea)
 
@@ -54,6 +57,19 @@ Toda intervención debe ser QUIRÚRGICA Y MÍNIMA. Lo que funciona NO se toca. A
 DETENTE y pregunta. Es más barato preguntar que reconstruir.
 
 ---
+
+## Protocolo de 8 fases (complemento a la Regla de Oro, NO la reemplaza)
+
+Toda tarea de diseño/visualización/código sigue estas fases. Las compuertas **EVALUAR** y **AUTORIZAR** son obligatorias y bloquean el avance.
+
+1. **INSPECCIONAR**: leer archivos completos, contexto, imports, contratos REST/DTOs, estados y flujos impactados.
+2. **PROPONER**: describir el cambio exacto, archivos afectados, riesgos y alternativas.
+3. **VISUALIZAR**: cuando aplique UI, presentar boceto/estructura (layout, componentes, estados) antes de codificar.
+4. **EVALUAR** (compuerta): revisar impacto, contratos, permisos por rol, responsividad, accesibilidad; detectar efectos secundarios.
+5. **AUTORIZAR** (compuerta): esperar aprobación explícita del usuario. Sin autorización, NO se escribe/modifica código ni configuración.
+6. **CONSTRUIR**: implementación quirúrgica y mínima, con comentarios QUÉ y POR QUÉ.
+7. **VERIFICAR**: `npm run build` y `npm run lint` (y tests si existen) en verde; probar flujos afectados.
+8. **DOCUMENTAR**: actualizar docs (TASKS/BITACORA/INFORME) y commit atómico solo tras aprobación.
 
 ## 🇨🇴 Reglas Específicas de Validación Colombiana en UI (CRÍTICAS)
 
@@ -143,3 +159,14 @@ Solo `ADMIN`, `MANAGER`, `SUPERVISOR` pueden ver el log de auditoría completo. 
 - Formato: `tipo(alcance): descripción en español`.
 - NO hacer commits con mensajes genéricos como "actualización" o "cambios".
 - **NUNCA hacer `git commit` sin aprobación explícita previa tras verificar pruebas y compilación.**
+
+---
+
+## Documentos de Referencia
+
+- **Diseño visual frontend**: `docs/DISENO_VISUAL_FRONTEND.md`.
+- **Proyecto (stack/paleta)**: `docs/PROJECT.md`.
+- **Reglas de negocio (contrato UI ↔ backend)**: `docs/BUSINESS_RULES.md`.
+- **Roadmap del frontend**: `docs/TASKS.md`.
+- **Bitácora de sesiones**: `docs/BITACORA.md`.
+- **Informe ejecutivo vivo**: `docs/INFORME_PROYECTO.md`.

@@ -16,13 +16,13 @@
 - [ ] Tarea 6: Configurar TanStack Query (`QueryClient`) y React Router (rutas base).
 - [ ] Tarea 7: Configurar ESLint/Prettier alineado con convenciones del proyecto.
 - [ ] Tarea 8: Commit atómico de cierre de Fase 0.
-
+- [ ] Tarea 9: Definir guía visual y responsividad (`docs/DISENO_VISUAL_FRONTEND.md`) y prototipo visual de 4 pantallas (Login, Dashboard, Folio, Campaña CRM) — solo documentación/diseño, sin código.
 **Criterios de aceptación Fase 0:**
 - `npm run build` pasa sin errores.
 - `npm run lint` pasa sin errores.
 - Proxy redirige `/api/*` a `:9090` y una llamada de prueba (ej. `GET /api/rooms`) responde.
 - Tokens de color/tipografía disponibles como clases/utilidades.
-
+- Prototipo visual de 4 pantallas (Login, Dashboard, Folio, Campaña CRM) documentado y guía de responsividad disponible (`docs/DISENO_VISUAL_FRONTEND.md`).
 ---
 
 ## ⏳ FASE 1: Auth, Layout Obsidian y Dashboard Bento
@@ -116,7 +116,7 @@
 - [ ] Tarea 2: Reservas de auditorio (crear, iniciar, completar, cancelar) con cálculo de precio por tiempo.
 - [ ] Tarea 3: CRM Core (cuentas corporativas, perfiles de huésped, fidelización: puntos, tiers, canje).
 - [ ] Tarea 4: CRM Marketing (campañas por canal email/WhatsApp/SMS con badge `[SIMULADO]`).
-- [ ] Tarea 5: Reportes CRM (total de huéspedes, top spenders, VIP count, revenue by segment).
+- [ ] Tarea 5: Reportes CRM (total de huéspedes, top spenders, VIP count, revenue by segment) (UI según `docs/DISENO_VISUAL_FRONTEND.md` §5).
 - [ ] Tarea 6: Comunicaciones (log de comunicación por huésped).
 - [ ] Tarea 7: Tests de reservas de auditorio y loyalty.
 - [ ] Tarea 8: Commit atómico de cierre de Fase 5.
@@ -152,7 +152,7 @@
 - [ ] Tarea 1: Pruebas de integración end-to-end (flujos completos: reserva → check-in → cargos → pago → factura → check-out).
 - [ ] Tarea 2: Pruebas de normatividad colombiana (TRA, menores ESCNNA, facturación DIAN).
 - [ ] Tarea 3: Pruebas de seguridad (roles, permisos, log de auditoría).
-- [ ] Tarea 4: Revisión de accesibilidad y responsive (mobile/tablet).
+- [ ] Tarea 4: Revisión de accesibilidad y responsive (mobile/tablet) (según `docs/DISENO_VISUAL_FRONTEND.md` §4 y §6).
 - [ ] Tarea 5: Documentación de usuario (guía de uso).
 - [ ] Tarea 6: Revisión final de performance (lazy loading, code splitting).
 - [ ] Tarea 7: Commit final de cierre del frontend.

@@ -143,6 +143,7 @@ Cada feature sigue: `api/`, `components/`, `hooks/`, `pages/`, `types.ts`.
 - **Bitácora de sesiones**: `docs/BITACORA.md`.
 - **Informe ejecutivo vivo**: `docs/INFORME_PROYECTO.md`.
 - **Reglas para agentes IA**: `AGENTS.md`.
+- **Diseño visual frontend**: `docs/DISENO_VISUAL_FRONTEND.md` (componentes, responsividad, CRM, accesibilidad; no duplica la paleta de esta sección).
 
 ## 👥 Equipo del Proyecto
 

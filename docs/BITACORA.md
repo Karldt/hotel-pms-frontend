@@ -6,9 +6,9 @@
 
 ## 🗓️ Última actualización
 
-**Fecha:** 26 de noviembre de 2026
-**Sesión:** Creación de la estructura documental base del frontend independiente
-**Duración:** Sesión inicial de gobernanza
+**Fecha:** 27 de noviembre de 2026
+**Sesión:** Complemento documental — diseño visual frontend, protocolo de 8 fases y verificación de build
+**Duración:** Sesión de gobernanza documental (sin cambios en `src/`)
 
 ---
 
@@ -61,6 +61,14 @@ Toda intervención debe ser **QUIRÚRGICA Y MÍNIMA**. Lo que funciona NO se toc
 | **6** | Night Audit, Reportes y Usuarios | ⬜ PENDIENTE |
 | **7** | Integración E2E contra :9090 y cierre | ⬜ PENDIENTE |
 
+### Hito 27/11/2026 — Complemento documental (sin código)
+
+- Creado `docs/DISENO_VISUAL_FRONTEND.md` (7 secciones: principios Obsidian referenciando `PROJECT.md`, tokens/utilidades con `.tabular-nums` y breakpoints, componentes base/estados con `[SIMULADO]`, responsividad mobile/tablet/desktop/Bento Grid, reglas visuales CRM, accesibilidad/performance, checklist de no alterar Backend ni contratos REST).
+- Complementado `AGENTS.md` conservando las Reglas de Oro iniciales: protocolo de 8 fases (compuertas EVALUAR y AUTORIZAR), reglas de responsividad/CRM/no-alterar-contratos y enlace en Documentos de Referencia.
+- Enlazado `docs/DISENO_VISUAL_FRONTEND.md` en `docs/PROJECT.md` (sin duplicar paleta) y añadida Tarea 9 en `docs/TASKS.md` (guía visual/responsividad + prototipo visual de 4 pantallas) con referencias en Fases 5 y 7.
+- Verificación: `npm run lint` OK; `npx tsc -b` OK; `npx vite build` OK (20 módulos, `dist/` generado). Nota técnica: bajo PowerShell el script `npm run build` falla por el operador `&&`, por lo que se valida ejecutando `npx tsc -b` y `npx vite build` por separado.
+- Repositorio: rama `master`, sin remoto configurado; archivos iniciales de plantilla Vite sin seguimiento intactos; no se modificó `src/`, `package.json` ni `vite.config.ts`.
+
 ### Detalle Fase 0:
 - [x] Tarea 1: Crear documentación base (AGENTS.md, PROJECT.md, BUSINESS_RULES.md, TASKS.md, BITACORA.md, INFORME_PROYECTO.md).
 - [ ] Tarea 2: Configurar proxy de Vite `/api -> http://localhost:9090`.
@@ -70,6 +78,7 @@ Toda intervención debe ser **QUIRÚRGICA Y MÍNIMA**. Lo que funciona NO se toc
 - [ ] Tarea 6: Configurar TanStack Query y React Router.
 - [ ] Tarea 7: Configurar ESLint/Prettier.
 - [ ] Tarea 8: Commit atómico de cierre de Fase 0.
+- [x] Tarea 9: Complemento documental — `docs/DISENO_VISUAL_FRONTEND.md` (7 secciones), protocolo de 8 fases en `AGENTS.md`, enlaces en `PROJECT.md` y `TASKS.md` (sin código).
 
 ---
 
@@ -86,7 +95,8 @@ hotel-pms-frontend/
 │   ├── BUSINESS_RULES.md
 │   ├── TASKS.md
 │   ├── BITACORA.md
-│   └── INFORME_PROYECTO.md
+│   ├── INFORME_PROYECTO.md
+│   └── DISENO_VISUAL_FRONTEND.md
 ├── src/
 │   ├── App.css
 │   ├── App.tsx
@@ -120,13 +130,15 @@ hotel-pms-frontend/
 ## 🚀 Punto exacto donde quedamos
 
 **La última acción completada:**
-- Estructura documental base creada (AGENTS.md + 5 docs en `docs/`).
-- Working tree limpio (sin tocar `src/`, `package.json`, `vite.config.ts`).
+- Complemento documental del 27/11/2026: `docs/DISENO_VISUAL_FRONTEND.md` (7 secciones), protocolo de 8 fases en `AGENTS.md`, enlaces en `PROJECT.md` y `TASKS.md`.
+- Verificación técnica: `npm run lint` OK; `npx tsc -b` OK; `npx vite build` OK (20 módulos, `dist/`).
+- Working tree con cambios documentales pendientes de commit (sin tocar `src/`, `package.json`, `vite.config.ts`).
 
 **La siguiente acción a ejecutar (Fase 0, Tarea 2):**
-1. Proponer y esperar aprobación para modificar `vite.config.ts` agregando el proxy `/api -> http://localhost:9090`.
-2. Verificar que el backend esté corriendo en `:9090`.
-3. Probar una llamada `GET /api/rooms` a través del proxy.
+1. (Opcional) Commit atómico documental tras aprobación: `docs(proyecto): guía visual frontend y protocolo de 8 fases`.
+2. Proponer y esperar aprobación para modificar `vite.config.ts` agregando el proxy `/api -> http://localhost:9090`.
+3. Verificar que el backend esté corriendo en `:9090`.
+4. Probar una llamada `GET /api/rooms` a través del proxy.
 
 **⚠️ Nota:** No se ha ejecutado `git commit` ni se ha modificado código fuente.
 

@@ -10,7 +10,7 @@
 
 - [x] Tarea 1: Crear documentación base (AGENTS.md, PROJECT.md, BUSINESS_RULES.md, TASKS.md, BITACORA.md, INFORME_PROYECTO.md).
 - [x] Tarea 2: Configurar proxy de Vite `/api -> http://localhost:9090` (validado 2026-12-03: `GET /api/rooms` vía proxy → 403 Spring Security, confirma origen backend).
-- [ ] Tarea 3: Definir tokens de diseño Obsidian en `src/index.css` (Tailwind v4 `@theme`).
+- [x] Tarea 3: Definir tokens de diseño Obsidian en `src/index.css` (Tailwind v4 `@theme`) (completado 2026-12-03: 14 tokens `--color-*`, alias `:root`, `.tabular-nums`).
 - [ ] Tarea 4: Instalar fuentes (Plus Jakarta Sans, JetBrains Mono) y configurar `.tabular-nums`.
 - [ ] Tarea 5: Crear cliente HTTP centralizado con parseo de `ErrorResponse` (interceptor).
 - [ ] Tarea 6: Configurar TanStack Query (`QueryClient`) y React Router (rutas base).

@@ -3,3 +3,52 @@
             y las utilidades que Tailwind detecte en el código fuente.
    REQUISITO: este import se procesa con el plugin @tailwindcss/vite (ver vite.config.ts). */
 @import "tailwindcss";
+
+/* QUÉ: define los tokens de color "Obsidian Hospitality OS" en el namespace --color-* de Tailwind v4.
+   POR QUÉ: en Tailwind v4, las variables dentro de @theme con prefijo --color-* generan utilidades
+            automáticamente (ej. bg-obsidian-950, text-accent, border-border), manteniendo una sola
+            fuente de verdad para diseño. Valores exactos tomados de docs/PROJECT.md. */
+@theme {
+  --color-obsidian-950: #0A0E14;
+  --color-obsidian-900: #11161F;
+  --color-obsidian-800: #181F2A;
+  --color-obsidian-700: #222B38;
+  --color-border: #2A3445;
+  --color-text-primary: #E8ECF2;
+  --color-text-secondary: #9AA4B2;
+  --color-text-muted: #6B7280;
+  --color-accent: #D4A574;
+  --color-accent-soft: rgba(212, 165, 116, 0.15);
+  --color-success: #22C55E;
+  --color-warning: #F59E0B;
+  --color-danger: #EF4444;
+  --color-info: #3B82F6;
+}
+
+/* QUÉ: expone alias planos (--accent, --border, etc.) que referencian los tokens --color-*.
+   POR QUÉ: permite usar var(--accent) / var(--border) en CSS directo, componentes o estilos
+            existentes, manteniendo compatibilidad con la convención de nombres de PROJECT.md
+            sin duplicar valores hex (los alias apuntan al token canónico). */
+:root {
+  --obsidian-950: var(--color-obsidian-950);
+  --obsidian-900: var(--color-obsidian-900);
+  --obsidian-800: var(--color-obsidian-800);
+  --obsidian-700: var(--color-obsidian-700);
+  --border: var(--color-border);
+  --text-primary: var(--color-text-primary);
+  --text-secondary: var(--color-text-secondary);
+  --text-muted: var(--color-text-muted);
+  --accent: var(--color-accent);
+  --accent-soft: var(--color-accent-soft);
+  --success: var(--color-success);
+  --warning: var(--color-warning);
+  --danger: var(--color-danger);
+  --info: var(--color-info);
+}
+
+/* QUÉ: fuerza cifras de ancho fijo para montos, saldos, KPIs y columnas numéricas.
+   POR QUÉ: regla innegociable de Obsidian (PROJECT.md / DISENO_VISUAL_FRONTEND.md):
+            los montos deben alinearse verticalmente; se usará junto a JetBrains Mono (Tarea 4). */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

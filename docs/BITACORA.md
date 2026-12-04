@@ -16,6 +16,15 @@
 - **Sesión:** Validación Fase 0 Tarea 2 — proxy Vite `/api -> http://localhost:9090`
 - **Duración:** Sesión de validación técnica + actualización documental (sin cambios en `src/`)
 
+### Sesión 03/12/2026 (Tarea 3)
+- **Fecha:** 03 de diciembre de 2026
+- **Sesión:** Fase 0 Tarea 3 — tokens de diseño Obsidian en `src/index.css`
+- **Duración:** Implementación quirúrgica + verificación build/lint
+- **Hitos:**
+  - Tarea 3 (tokens Obsidian) implementada en `src/index.css`: 14 tokens de color en `@theme` Tailwind v4 (namespace `--color-*`) + alias planos en `:root` + clase `.tabular-nums` (`font-variant-numeric: tabular-nums`).
+  - Verificaciones: `npx tsc -b` ✅, `npx vite build` ✅ (20 módulos, 10.26 kB CSS), `npm run lint` ✅.
+  - Próxima acción: Tarea 4 (fuentes Plus Jakarta Sans + JetBrains Mono).
+
 ---
 
 ## 👤 Usuario
@@ -85,7 +94,7 @@ Toda intervención debe ser **QUIRÚRGICA Y MÍNIMA**. Lo que funciona NO se toc
 ### Detalle Fase 0:
 - [x] Tarea 1: Crear documentación base (AGENTS.md, PROJECT.md, BUSINESS_RULES.md, TASKS.md, BITACORA.md, INFORME_PROYECTO.md).
 - [x] Tarea 2: Configurar proxy de Vite `/api -> http://localhost:9090` (validado 2026-12-03).
-- [ ] Tarea 3: Definir tokens de diseño Obsidian en `src/index.css`.
+- [x] Tarea 3: Definir tokens de diseño Obsidian en `src/index.css` (completado 2026-12-03: 14 tokens `--color-*`, alias `:root`, `.tabular-nums`).
 - [ ] Tarea 4: Instalar fuentes (Plus Jakarta Sans, JetBrains Mono) y `.tabular-nums`.
 - [ ] Tarea 5: Cliente HTTP centralizado con parseo de `ErrorResponse`.
 - [ ] Tarea 6: Configurar TanStack Query y React Router.
@@ -143,13 +152,13 @@ hotel-pms-frontend/
 ## 🚀 Punto exacto donde quedamos
 
 **La última acción completada:**
-- Fase 0, Tarea 2 (03/12/2026): proxy `/api -> http://localhost:9090` en `vite.config.ts` **validado** con prueba real (`GET /api/rooms` vía `:5173` → 403 Spring Security; cabeceras confirman origen backend). Dev server Vite OK.
-- Verificación técnica del estado actual: `npm run lint` OK; `npx tsc -b` OK; `npx vite build` OK.
-- Working tree: `vite.config.ts` con proxy sin stage + actualizaciones documentales de cierre T2 pendientes de aprobación/commit.
+- Fase 0, Tarea 3 (03/12/2026): tokens de diseño Obsidian en `src/index.css` — 14 tokens de color en `@theme` Tailwind v4 (namespace `--color-*`), alias planos en `:root` y clase `.tabular-nums`.
+- Verificación técnica: `npx tsc -b` ✅, `npx vite build` ✅ (20 módulos, 10.26 kB CSS), `npm run lint` ✅.
+- Working tree: `src/index.css` modificado (T3) + actualizaciones documentales pendientes de aprobación/commit.
 
-**La siguiente acción a ejecutar (Fase 0, Tarea 3):**
-1. Definir tokens de diseño Obsidian en `src/index.css` (Tailwind v4 `@theme`) e instalar/configurar fuentes (Plus Jakarta Sans, JetBrains Mono) + `.tabular-nums`.
-2. Requiere análisis de impacto y aprobación explícita antes de modificar `src/index.css` u otros archivos.
+**La siguiente acción a ejecutar (Fase 0, Tarea 4):**
+1. Instalar/configurar fuentes Plus Jakarta Sans y JetBrains Mono y asegurar `.tabular-nums` en montos/datos (según TASKS T4).
+2. Requiere análisis de impacto y aprobación explícita antes de modificar archivos.
 
 **⚠️ Nota:** No se ha ejecutado `git commit`. No modificar `src/`, `package.json` ni `vite.config.ts` sin aprobación explícita.
 

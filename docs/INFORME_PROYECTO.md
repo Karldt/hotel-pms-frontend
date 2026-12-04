@@ -10,7 +10,7 @@
 
 Frontend independiente del PMS + CRM para hotel boutique de 50 habitaciones (restaurante, bar, auditorio) con cumplimiento de normativa colombiana (DIAN, TRA, ESCNNA, Ley 1581/2012) y diseño "Obsidian Hospitality OS".
 
-Estado actual: **Fase 0 (Gobernanza y Base Técnica) en curso** — documentación base creada (AGENTS.md + 5 docs) y proxy `/api -> http://localhost:9090` **validado** (2026-12-03, prueba real: 403 Spring Security confirma origen backend). El código fuente (`src/`) permanece como plantilla Vite sin modificar. El backend (`hotel-pms`) está completo (Fases 0–12, 81 tests verdes, migraciones V1–V23) y se consume vía `http://localhost:9090`.
+Estado actual: **Fase 0 (Gobernanza y Base Técnica) en curso** — documentación base creada (AGENTS.md + 5 docs), proxy `/api -> http://localhost:9090` **validado** y tokens Obsidian/T3 en `src/index.css` completados (2026-12-03). El código fuente (`src/`) mantiene plantilla Vite base con tokens Obsidian aplicados. El backend (`hotel-pms`) está completo (Fases 0–12, 81 tests verdes, migraciones V1–V23) y se consume vía `http://localhost:9090`.
 
 ---
 
@@ -66,7 +66,7 @@ Patrón: **feature-based**. La lógica de negocio vive en el backend; el fronten
 
 | Módulo | Fase | Estado |
 |---|---|---|
-| Gobernanza y Base Técnica | 0 | 🔄 En curso (docs creadas, proxy validado) |
+| Gobernanza y Base Técnica | 0 | 🔄 En curso (docs, proxy validado, tokens T3) |
 | Auth, Layout Obsidian y Dashboard Bento | 1 | ⏳ Pendiente |
 | Habitaciones, Huéspedes/TRA y Reservas | 2 | ⏳ Pendiente |
 | Folios, Cargos/Split, Pagos y Facturación | 3 | ⏳ Pendiente |
@@ -129,7 +129,7 @@ Aún no se ha integrado ningún endpoint. El backend expone (referencia para fas
 ## 8. Observaciones y riesgos
 
 - El backend no tiene CORS: el consumo debe hacerse siempre vía proxy de Vite en desarrollo.
-- No se ha modificado `src/`, `package.json` ni `vite.config.ts`: cualquier cambio requiere aprobación explícita (Regla de Oro).
+- `src/index.css` fue modificado en T3 (tokens Obsidian) con aprobación explícita; `package.json` y `vite.config.ts` sin cambios no aprobados. Cualquier cambio adicional requiere aprobación (Regla de Oro).
 - El frontend asume que el backend está corriendo en `http://localhost:9090`; si no, las llamadas fallarán.
 - Los cálculos de dinero/impuestos son autoridad del backend; el frontend solo muestra.
 - Los flujos DIAN/email/campañas CRM son simulación y deben llevar badge `[SIMULADO]`.
@@ -139,8 +139,8 @@ Aún no se ha integrado ningún endpoint. El backend expone (referencia para fas
 ## 9. Próximos pasos
 
 1. ✅ Configurar y validar proxy de Vite `/api -> http://localhost:9090` (Fase 0 Tarea 2, completado 2026-12-03).
-2. Definir tokens de diseño Obsidian en `src/index.css` (Fase 0 Tarea 3).
-3. Instalar fuentes y `.tabular-nums` (Fase 0 Tarea 4).
+2. ✅ Definir tokens de diseño Obsidian en `src/index.css` (Fase 0 Tarea 3, completado 2026-12-03).
+3. Instalar fuentes Plus Jakarta Sans y JetBrains Mono y configurar uso de `.tabular-nums` (Fase 0 Tarea 4).
 4. Crear cliente HTTP centralizado con parseo de `ErrorResponse` (Fase 0 Tarea 5).
 5. Configurar TanStack Query y React Router (Fase 0 Tarea 6).
 

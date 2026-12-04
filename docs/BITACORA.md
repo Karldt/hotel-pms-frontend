@@ -6,9 +6,15 @@
 
 ## 🗓️ Última actualización
 
-**Fecha:** 27 de noviembre de 2026
-**Sesión:** Complemento documental — diseño visual frontend, protocolo de 8 fases y verificación de build
-**Duración:** Sesión de gobernanza documental (sin cambios en `src/`)
+### Sesión 27/11/2026
+- **Fecha:** 27 de noviembre de 2026
+- **Sesión:** Complemento documental — diseño visual frontend, protocolo de 8 fases y verificación de build
+- **Duración:** Sesión de gobernanza documental (sin cambios en `src/`)
+
+### Sesión 03/12/2026
+- **Fecha:** 03 de diciembre de 2026
+- **Sesión:** Validación Fase 0 Tarea 2 — proxy Vite `/api -> http://localhost:9090`
+- **Duración:** Sesión de validación técnica + actualización documental (sin cambios en `src/`)
 
 ---
 
@@ -69,9 +75,16 @@ Toda intervención debe ser **QUIRÚRGICA Y MÍNIMA**. Lo que funciona NO se toc
 - Verificación: `npm run lint` OK; `npx tsc -b` OK; `npx vite build` OK (20 módulos, `dist/` generado). Nota técnica: bajo PowerShell el script `npm run build` falla por el operador `&&`, por lo que se valida ejecutando `npx tsc -b` y `npx vite build` por separado.
 - Repositorio: rama `master`, sin remoto configurado; archivos iniciales de plantilla Vite sin seguimiento intactos; no se modificó `src/`, `package.json` ni `vite.config.ts`.
 
+### Hito 03/12/2026 — Validación proxy (Fase 0, Tarea 2)
+
+- Tarea 2 (proxy) implementada en `vite.config.ts` y **VALIDADA** con prueba real: `GET http://localhost:5173/api/rooms` atravesó el proxy y llegó al backend `:9090`, que respondió **403 Forbidden** (Spring Security sin token). Cabeceras Spring Security (`x-content-type-options`, `cache-control no-store`, `x-frame-options: DENY`, etc.) confirman que la respuesta vino del backend, no de Vite.
+- Dev server Vite `:5173` OK; proxy apunta a `:9090` con `changeOrigin: true`, sin `rewrite` (backend expone `/api`).
+- Observación menor: el 403 de seguridad no serializa body `ErrorResponse` (rechazo en filtro previo al `@ControllerAdvice`). No es blocker; se confirmará formato `ErrorResponse` en Fase 1 con endpoint autenticado.
+- Próxima acción: Tarea 3 (tokens Obsidian `@theme` en `src/index.css` + fuentes + `.tabular-nums`).
+
 ### Detalle Fase 0:
 - [x] Tarea 1: Crear documentación base (AGENTS.md, PROJECT.md, BUSINESS_RULES.md, TASKS.md, BITACORA.md, INFORME_PROYECTO.md).
-- [ ] Tarea 2: Configurar proxy de Vite `/api -> http://localhost:9090`.
+- [x] Tarea 2: Configurar proxy de Vite `/api -> http://localhost:9090` (validado 2026-12-03).
 - [ ] Tarea 3: Definir tokens de diseño Obsidian en `src/index.css`.
 - [ ] Tarea 4: Instalar fuentes (Plus Jakarta Sans, JetBrains Mono) y `.tabular-nums`.
 - [ ] Tarea 5: Cliente HTTP centralizado con parseo de `ErrorResponse`.
@@ -130,17 +143,15 @@ hotel-pms-frontend/
 ## 🚀 Punto exacto donde quedamos
 
 **La última acción completada:**
-- Complemento documental del 27/11/2026: `docs/DISENO_VISUAL_FRONTEND.md` (7 secciones), protocolo de 8 fases en `AGENTS.md`, enlaces en `PROJECT.md` y `TASKS.md`.
-- Verificación técnica: `npm run lint` OK; `npx tsc -b` OK; `npx vite build` OK (20 módulos, `dist/`).
-- Working tree con cambios documentales pendientes de commit (sin tocar `src/`, `package.json`, `vite.config.ts`).
+- Fase 0, Tarea 2 (03/12/2026): proxy `/api -> http://localhost:9090` en `vite.config.ts` **validado** con prueba real (`GET /api/rooms` vía `:5173` → 403 Spring Security; cabeceras confirman origen backend). Dev server Vite OK.
+- Verificación técnica del estado actual: `npm run lint` OK; `npx tsc -b` OK; `npx vite build` OK.
+- Working tree: `vite.config.ts` con proxy sin stage + actualizaciones documentales de cierre T2 pendientes de aprobación/commit.
 
-**La siguiente acción a ejecutar (Fase 0, Tarea 2):**
-1. (Opcional) Commit atómico documental tras aprobación: `docs(proyecto): guía visual frontend y protocolo de 8 fases`.
-2. Proponer y esperar aprobación para modificar `vite.config.ts` agregando el proxy `/api -> http://localhost:9090`.
-3. Verificar que el backend esté corriendo en `:9090`.
-4. Probar una llamada `GET /api/rooms` a través del proxy.
+**La siguiente acción a ejecutar (Fase 0, Tarea 3):**
+1. Definir tokens de diseño Obsidian en `src/index.css` (Tailwind v4 `@theme`) e instalar/configurar fuentes (Plus Jakarta Sans, JetBrains Mono) + `.tabular-nums`.
+2. Requiere análisis de impacto y aprobación explícita antes de modificar `src/index.css` u otros archivos.
 
-**⚠️ Nota:** No se ha ejecutado `git commit` ni se ha modificado código fuente.
+**⚠️ Nota:** No se ha ejecutado `git commit`. No modificar `src/`, `package.json` ni `vite.config.ts` sin aprobación explícita.
 
 ---
 

@@ -1,7 +1,7 @@
 # 📊 Informe de Estado del Proyecto — Hotel PMS Frontend (Obsidian Hospitality OS)
 
 > Documento ejecutivo vivo. Se actualiza al cerrar cada fase.
-> Fecha de referencia: 26/11/2026.
+> Fecha de referencia: 2026-12-03.
 > Fuentes: `package.json`, `vite.config.ts`, `docs/*`, código fuente React.
 
 ---
@@ -10,7 +10,7 @@
 
 Frontend independiente del PMS + CRM para hotel boutique de 50 habitaciones (restaurante, bar, auditorio) con cumplimiento de normativa colombiana (DIAN, TRA, ESCNNA, Ley 1581/2012) y diseño "Obsidian Hospitality OS".
 
-Estado actual: **Fase 0 (Gobernanza y Base Técnica) en curso** — documentación base creada (AGENTS.md + 5 docs). El código fuente (`src/`) permanece como plantilla Vite sin modificar. El backend (`hotel-pms`) está completo (Fases 0–12, 81 tests verdes, migraciones V1–V23) y se consume vía `http://localhost:9090`.
+Estado actual: **Fase 0 (Gobernanza y Base Técnica) en curso** — documentación base creada (AGENTS.md + 5 docs) y proxy `/api -> http://localhost:9090` **validado** (2026-12-03, prueba real: 403 Spring Security confirma origen backend). El código fuente (`src/`) permanece como plantilla Vite sin modificar. El backend (`hotel-pms`) está completo (Fases 0–12, 81 tests verdes, migraciones V1–V23) y se consume vía `http://localhost:9090`.
 
 ---
 
@@ -57,7 +57,7 @@ Patrón: **feature-based**. La lógica de negocio vive en el backend; el fronten
 
 ### Integración
 
-- Proxy de Vite `/api -> http://localhost:9090` (por configurar, Fase 0 Tarea 2).
+- Proxy de Vite `/api -> http://localhost:9090` ✅ configurado y validado (2026-12-03; 403 Spring Security confirma paso por proxy).
 - Cliente HTTP centralizado con parseo de `ErrorResponse` (por implementar, Fase 0 Tarea 5).
 
 ---
@@ -66,7 +66,7 @@ Patrón: **feature-based**. La lógica de negocio vive en el backend; el fronten
 
 | Módulo | Fase | Estado |
 |---|---|---|
-| Gobernanza y Base Técnica | 0 | 🔄 En curso (docs creadas) |
+| Gobernanza y Base Técnica | 0 | 🔄 En curso (docs creadas, proxy validado) |
 | Auth, Layout Obsidian y Dashboard Bento | 1 | ⏳ Pendiente |
 | Habitaciones, Huéspedes/TRA y Reservas | 2 | ⏳ Pendiente |
 | Folios, Cargos/Split, Pagos y Facturación | 3 | ⏳ Pendiente |
@@ -106,7 +106,7 @@ Aún no se ha integrado ningún endpoint. El backend expone (referencia para fas
 - `npm run build`: ✅ Pasa (plantilla Vite por defecto, sin cambios en `src/`).
 - `npm run lint`: ✅ Pasa (plantilla Vite por defecto).
 - Tests: ⏳ No hay tests aún (se agregarán por fase).
-- Proxy `/api`: ⏳ Por configurar (Fase 0 Tarea 2).
+- Proxy `/api`: ✅ Configurado y validado (2026-12-03; `GET /api/rooms` vía `:5173` → 403 Spring Security).
 
 ---
 
@@ -138,7 +138,7 @@ Aún no se ha integrado ningún endpoint. El backend expone (referencia para fas
 
 ## 9. Próximos pasos
 
-1. Configurar proxy de Vite `/api -> http://localhost:9090` (Fase 0 Tarea 2) con aprobación.
+1. ✅ Configurar y validar proxy de Vite `/api -> http://localhost:9090` (Fase 0 Tarea 2, completado 2026-12-03).
 2. Definir tokens de diseño Obsidian en `src/index.css` (Fase 0 Tarea 3).
 3. Instalar fuentes y `.tabular-nums` (Fase 0 Tarea 4).
 4. Crear cliente HTTP centralizado con parseo de `ErrorResponse` (Fase 0 Tarea 5).

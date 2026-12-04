@@ -9,7 +9,7 @@
 ## ✅ FASE 0: Gobernanza y Base Técnica (EN CURSO)
 
 - [x] Tarea 1: Crear documentación base (AGENTS.md, PROJECT.md, BUSINESS_RULES.md, TASKS.md, BITACORA.md, INFORME_PROYECTO.md).
-- [ ] Tarea 2: Configurar proxy de Vite `/api -> http://localhost:9090` (con aprobación).
+- [x] Tarea 2: Configurar proxy de Vite `/api -> http://localhost:9090` (validado 2026-12-03: `GET /api/rooms` vía proxy → 403 Spring Security, confirma origen backend).
 - [ ] Tarea 3: Definir tokens de diseño Obsidian en `src/index.css` (Tailwind v4 `@theme`).
 - [ ] Tarea 4: Instalar fuentes (Plus Jakarta Sans, JetBrains Mono) y configurar `.tabular-nums`.
 - [ ] Tarea 5: Crear cliente HTTP centralizado con parseo de `ErrorResponse` (interceptor).

@@ -14,4 +14,18 @@ export default defineConfig({
   // QUÉ: se añade tailwindcss() junto a react().
   // POR QUÉ: react() se mantiene intacto; tailwindcss() habilita Tailwind v4.
   plugins: [react(), tailwindcss()],
+  // QUÉ: enruta las peticiones /api del dev server hacia el backend Spring Boot.
+  // POR QUÉ: el backend NO tiene CORS; al llamar a http://localhost:5173/api/...
+  //          el navegador queda en el mismo origen y Vite reenvía a :9090 sin CORS.
+  server: {
+    proxy: {
+      '/api': {
+        target: 'http://localhost:9090', // Backend Spring Boot (context path '/').
+        changeOrigin: true, // Ajusta el header Host al del destino.
+        secure: false, // Permite certs no válidos si el target fuera https (inocuo en http).
+        // NO se usa `rewrite`: el backend expone el base path `/api`; se conserva la ruta.
+        // NO se usa `ws`: el backend no usa WebSockets (sin referencias en la documentación).
+      },
+    },
+  },
 })

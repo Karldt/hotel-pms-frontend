@@ -39,22 +39,22 @@ El frontend NO contiene lógica de negocio: valida, presenta y orquesta las oper
 
 ### Paleta de colores (tokens base)
 
-| Token | Valor | Uso |
-|---|---|---|
-| `--obsidian-950` | `#0A0E14` | Fondo raíz |
-| `--obsidian-900` | `#11161F` | Superficie principal |
-| `--obsidian-800` | `#181F2A` | Tarjetas / paneles |
-| `--obsidian-700` | `#222B38` | Elevación / hover |
-| `--border` | `#2A3445` | Bordes sutiles |
-| `--text-primary` | `#E8ECF2` | Texto principal |
-| `--text-secondary` | `#9AA4B2` | Texto secundario |
-| `--text-muted` | `#6B7280` | Texto atenuado |
-| `--accent` | `#D4A574` | Acento "champagne gold" (CTA, highlights) |
-| `--accent-soft` | `rgba(212,165,116,0.15)` | Fondo de acento |
-| `--success` | `#22C55E` | Estados OK |
-| `--warning` | `#F59E0B` | Alertas (arqueo > $50.000) |
-| `--danger` | `#EF4444` | Errores / bloqueos |
-| `--info` | `#3B82F6` | Información |
+| Token              | Valor                    | Uso                                       |
+| ------------------ | ------------------------ | ----------------------------------------- |
+| `--obsidian-950`   | `#0A0E14`                | Fondo raíz                                |
+| `--obsidian-900`   | `#11161F`                | Superficie principal                      |
+| `--obsidian-800`   | `#181F2A`                | Tarjetas / paneles                        |
+| `--obsidian-700`   | `#222B38`                | Elevación / hover                         |
+| `--border`         | `#2A3445`                | Bordes sutiles                            |
+| `--text-primary`   | `#E8ECF2`                | Texto principal                           |
+| `--text-secondary` | `#9AA4B2`                | Texto secundario                          |
+| `--text-muted`     | `#6B7280`                | Texto atenuado                            |
+| `--accent`         | `#D4A574`                | Acento "champagne gold" (CTA, highlights) |
+| `--accent-soft`    | `rgba(212,165,116,0.15)` | Fondo de acento                           |
+| `--success`        | `#22C55E`                | Estados OK                                |
+| `--warning`        | `#F59E0B`                | Alertas (arqueo > $50.000)                |
+| `--danger`         | `#EF4444`                | Errores / bloqueos                        |
+| `--info`           | `#3B82F6`                | Información                               |
 
 ### Tipografía
 

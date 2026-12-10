@@ -23,6 +23,7 @@ El frontend es un **consumidor** de la API REST del backend. Todas las reglas de
 `ADMIN`, `MANAGER`, `SUPERVISOR`, `RECEPCIONISTA`, `CAJERO`, `HOUSEKEEPING`, `MESERO`.
 
 Restricciones reflejadas en la UI:
+
 - Solo `ADMIN`, `MANAGER`, `SUPERVISOR` ven el log de auditoría completo.
 - Solo `ADMIN` modifica configuraciones de impuestos y resolución DIAN.
 - Solo `MANAGER` (o superior) autoriza ajustes de caja > $50.000.
@@ -55,6 +56,7 @@ Restricciones reflejadas en la UI:
 `CONFIRMADA`, `EN_CURSO`, `COMPLETADA`, `CANCELADA`, `NO_SHOW`.
 
 Reglas:
+
 - Crear una reserva NO bloquea la habitación (queda `DISPONIBLE`).
 - Check-in pone la habitación en `OCUPADA`.
 - Check-out pone la habitación en `LIMPIEZA`.

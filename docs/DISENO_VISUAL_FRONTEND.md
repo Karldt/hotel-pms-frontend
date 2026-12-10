@@ -27,12 +27,12 @@
 
 Alineados con Tailwind v4 por defecto; documentar el uso, no redefinir:
 
-| Breakpoint | Rango | Uso típico |
-|---|---|---|
-| `sm` | ≥ 640px | Formularios en 2 columnas, tarjetas compactas |
-| `md` | ≥ 768px | Sidebar visible, Bento Grid 2 columnas |
-| `lg` | ≥ 1024px | Bento Grid 3–4 columnas, paneles laterales |
-| `xl` | ≥ 1280px | Dashboards densos, tablas anchas |
+| Breakpoint | Rango    | Uso típico                                    |
+| ---------- | -------- | --------------------------------------------- |
+| `sm`       | ≥ 640px  | Formularios en 2 columnas, tarjetas compactas |
+| `md`       | ≥ 768px  | Sidebar visible, Bento Grid 2 columnas        |
+| `lg`       | ≥ 1024px | Bento Grid 3–4 columnas, paneles laterales    |
+| `xl`       | ≥ 1280px | Dashboards densos, tablas anchas              |
 
 - Mobile-first: estilos base para móvil, escalar con `sm:`/`md:`/`lg:`.
 - No ocultar información crítica en móvil; reorganizar en acordeones/tabs.
@@ -49,17 +49,21 @@ Alineados con Tailwind v4 por defecto; documentar el uso, no redefinir:
 Componentes UI reutilizables (`src/components/`): `Button`, `Input`, `Select`, `Modal`, `Badge`, `Table`, `Toast`, `Spinner`.
 
 Estados obligatorios en cada componente interactivo:
+
 - `default`, `hover`, `focus-visible` (outline con `--accent`), `disabled`, `loading`, `error`.
 
 Badges semánticos:
+
 - Estado OK: `--success`; alerta: `--warning`; error/bloqueo: `--danger`; info: `--info`.
 - Badge `[SIMULADO]` (color `--warning` o acento suave) visible junto a acciones/resultados de facturación DIAN, envío de email y campañas CRM.
 
 Alertas:
+
 - Alerta roja para bloqueos (menor de edad sin documentación, folio cerrado, arqueo > $50.000).
 - Toast para feedback de operaciones (éxito/error) con `message` de `ErrorResponse`.
 
 Empty states y loading:
+
 - Spinner en cargas; mensaje de "sin resultados" en listas vacías.
 
 ---
@@ -114,15 +118,18 @@ Antes de cualquier cambio que toque integración, verificar:
 ## Boceto 1: Login
 
 ### Propósito
+
 Autenticar al usuario contra `POST /api/auth/login`, obtener el JWT y habilitar el resto de la aplicación. Es la única pantalla accesible sin sesión.
 
 ### Layout
+
 - Pantalla completa centrada vertical y horizontalmente, fondo `--obsidian-950`.
 - Tarjeta de formulario (`--obsidian-800`, borde `--border`) con ancho máximo ~400px; en móvil ocupa el ancho disponible con padding.
 - Estructura vertical: marca/título → formulario (usuario, contraseña) → botón primario → área de error.
 - Sin sidebar ni topbar (no hay sesión aún).
 
 ### Componentes principales
+
 - **Input usuario**: label visible, `autocomplete="username"`, validación de obligatorio.
 - **Input contraseña**: `type="password"`, `autocomplete="current-password"`, opción de mostrar/ocultar.
 - **Button "Iniciar sesión"**: variante primaria (`--accent`), deshabilitado durante el envío.
@@ -131,6 +138,7 @@ Autenticar al usuario contra `POST /api/auth/login`, obtener el JWT y habilitar 
 - **Indicador de versión/entorno**: texto atenuado (`--text-muted`) al pie.
 
 ### Estados
+
 - **default**: formulario vacío, botón habilitado.
 - **loading**: inputs y botón deshabilitados, spinner visible, sin doble submit.
 - **error de validación (400)**: mensajes inline por campo mapeados desde `message`.
@@ -139,11 +147,13 @@ Autenticar al usuario contra `POST /api/auth/login`, obtener el JWT y habilitar 
 - **success**: guarda el JWT y redirige a `/dashboard` (o a la ruta solicitada originalmente).
 
 ### Permisos por rol
+
 - **Todos los roles** (`ADMIN`, `MANAGER`, `SUPERVISOR`, `RECEPCIONISTA`, `CAJERO`, `HOUSEKEEPING`, `MESERO`) usan el mismo formulario.
 - El rol **no se elige en la UI**: viene en el JWT emitido por el backend.
 - Si ya existe una sesión válida, se redirige a `/dashboard` sin mostrar el formulario.
 
 ### Paleta y tipografía
+
 - Fondo: `--obsidian-950`.
 - Superficie de tarjeta: `--obsidian-800`; inputs en `--obsidian-900` con borde `--obsidian-700`.
 - Texto: `--text-primary` (principal), `--text-secondary` (labels), `--text-muted` (ayuda).
@@ -151,6 +161,7 @@ Autenticar al usuario contra `POST /api/auth/login`, obtener el JWT y habilitar 
 - Tipografía: `font-sans` (Plus Jakarta Sans) para toda la UI; no hay montos, por lo que no se usa `font-mono`.
 
 ### Validaciones críticas
+
 - Usuario y contraseña **obligatorios**; recortar espacios y no enviar si están vacíos.
 - No revelar si el fallo fue "usuario inexistente" o "contraseña incorrecta": mostrar el `message` del backend.
 - Mapear `400` (Bean Validation) a los campos del formulario cuando sea posible.
@@ -158,6 +169,7 @@ Autenticar al usuario contra `POST /api/auth/login`, obtener el JWT y habilitar 
 - Nunca registrar credenciales en consola, ni en desarrollo.
 
 ### Notas técnicas
+
 - El cliente HTTP centralizado parsea `ErrorResponse` a `ApiError { status, message, path, timestamp }`; la UI solo muestra `message`.
 - Usar `useMutation` de TanStack Query; `onSuccess` persiste el token (la estrategia de almacenamiento se define en Fase 1, Tarea 2).
 - El manejador global de `401` (limpiar sesión + redirigir) aplica a pantallas autenticadas, no a esta.
@@ -168,9 +180,11 @@ Autenticar al usuario contra `POST /api/auth/login`, obtener el JWT y habilitar 
 ## Boceto 2: Dashboard
 
 ### Propósito
+
 Panel principal tras el login: resume el estado operativo y financiero del hotel mediante KPIs en Bento Grid y ofrece accesos rápidos filtrados por rol.
 
 ### Layout
+
 - **AppShell**: `Sidebar` (izquierda) + `Topbar` (superior) + área de contenido.
 - **Sidebar**: colapsable en móvil (drawer/overlay); fija en `md+`; navegación por rol.
 - **Topbar**: nombre del usuario, badge de rol, acción de logout y breadcrumb.
@@ -178,6 +192,7 @@ Panel principal tras el login: resume el estado operativo y financiero del hotel
 - Cada KPI es una tarjeta con título, valor numérico e icono `lucide-react`.
 
 ### Componentes principales
+
 - **Sidebar**: enlaces permitidos por rol; ítem activo con fondo `--accent-soft`.
 - **Topbar**: identidad del usuario, logout, (opcional) selector de fecha.
 - **KpiCard ×4**: habitaciones ocupadas, ingresos del día, reservas pendientes, campañas CRM activas.
@@ -185,12 +200,14 @@ Panel principal tras el login: resume el estado operativo y financiero del hotel
 - **Spinner/Skeleton** por tarjeta y **EmptyState** cuando no hay datos del día.
 
 ### Estados
+
 - **loading**: skeletons por KPI (carga independiente por consulta).
 - **error**: tarjeta con `ApiError.message` y botón "Reintentar"; los 4xx no se reintentan automáticamente.
 - **parcial**: algunos KPIs cargados y otros en error, sin bloquear la pantalla completa.
 - **empty**: sin movimientos del día → mostrar `—` en lugar de `0` cuando el backend no provee dato.
 
 ### Permisos por rol
+
 - **ADMIN**: todos los KPIs, accesos a configuración y log de auditoría completo.
 - **MANAGER**: KPIs financieros (ingresos, ADR, RevPAR), reportes gerenciales y autorización de ajustes de caja > $50.000.
 - **SUPERVISOR**: KPIs operativos, autorización de devoluciones y log de auditoría.
@@ -201,6 +218,7 @@ Panel principal tras el login: resume el estado operativo y financiero del hotel
 - Regla transversal: la UI oculta/deshabilita según rol, pero el backend es la autoridad final (puede devolver `403`).
 
 ### Paleta y tipografía
+
 - Fondo de página: `--obsidian-950`.
 - Tarjetas KPI: `--obsidian-900`/`--obsidian-800`, borde `--border`, hover `--obsidian-700` (sin sombras).
 - Texto: `--text-primary` (valor), `--text-secondary` (título), `--text-muted` (ayuda).
@@ -208,6 +226,7 @@ Panel principal tras el login: resume el estado operativo y financiero del hotel
 - Tipografía: `font-sans` para UI; **valores KPI en `font-mono` + `.tabular-nums`** para alineación.
 
 ### Validaciones críticas
+
 - Los KPIs provienen del backend (`/api/metrics`); el frontend **no recalcula** totales ni tasas.
 - Montos como `string` formateados con `Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP' })`.
 - Fechas presentadas en `America/Bogota`.
@@ -215,6 +234,7 @@ Panel principal tras el login: resume el estado operativo y financiero del hotel
 - Manejar `403` con "No tienes permiso para esta acción" y `500` con mensaje genérico.
 
 ### Notas técnicas
+
 - `QueryClient` ya configurado con `staleTime` de 5 min, `retry` selectivo (no 4xx) y `refetchOnReconnect`.
 - Claves de query por KPI y por rol para evitar fugas de datos entre sesiones.
 - Rutas del Dashboard con `lazy` (code splitting) según §6.
@@ -225,9 +245,11 @@ Panel principal tras el login: resume el estado operativo y financiero del hotel
 ## Boceto 3: Folio
 
 ### Propósito
+
 Presentar la cuenta del huésped: cargos acumulados, pagos aplicados y saldo pendiente, y permitir postear cargos, aplicar pagos y cerrar el folio respetando las reglas del backend.
 
 ### Layout
+
 - Tres zonas verticales:
   1. **Superior**: cabecera con datos del huésped y estado del folio.
   2. **Central**: tabla de cargos con scroll (tarjetas apiladas en móvil).
@@ -235,6 +257,7 @@ Presentar la cuenta del huésped: cargos acumulados, pagos aplicados y saldo pen
 - En desktop, el panel de totales puede ubicarse a la derecha como columna lateral.
 
 ### Componentes principales
+
 - **GuestHeader**: nombre, tipo + número de documento, habitación, fechas de estadía y `Badge` de estado del folio.
 - **ChargesTable**: columnas fecha, outlet (`ROOM`/`RESTAURANT`/`BAR`/`MINIBAR`/`LAUNDRY`/`SPA`/`AUDITORIUM`), descripción y monto.
 - **TotalsPanel**: total de cargos, pagos aplicados y saldo pendiente (montos en `font-mono`).
@@ -244,6 +267,7 @@ Presentar la cuenta del huésped: cargos acumulados, pagos aplicados y saldo pen
 - **EmptyState** cuando no hay cargos.
 
 ### Estados
+
 - **ABIERTO**: badge `--success` ("Abierto"); acciones habilitadas según rol.
 - **CERRADO**: badge gris (`--text-muted`); "Agregar cargo" deshabilitado y aviso de bloqueo.
 - **Con saldo pendiente (> 0)**: badge naranja (`--warning`) "Saldo pendiente".
@@ -251,6 +275,7 @@ Presentar la cuenta del huésped: cargos acumulados, pagos aplicados y saldo pen
 - **loading / error / empty**: spinner, mensaje de `ApiError.message` con reintento, y estado sin cargos.
 
 ### Permisos por rol
+
 - **ADMIN / MANAGER**: acceso total, cierre de folio y ajustes.
 - **SUPERVISOR**: autoriza devoluciones y cierre cuando aplique.
 - **RECEPCIONISTA**: ver folio, agregar cargos, aplicar pagos y ejecutar el cierre en check-out.
@@ -259,12 +284,14 @@ Presentar la cuenta del huésped: cargos acumulados, pagos aplicados y saldo pen
 - **HOUSEKEEPING**: sin acceso al folio.
 
 ### Paleta y tipografía
+
 - Fondo: `--obsidian-950`; paneles `--obsidian-900`; cabecera `--obsidian-800`; borde `--border`.
 - Texto: `--text-primary` (montos/descripciones), `--text-secondary` (labels), `--text-muted` (notas).
 - Acentos: `--accent` en acciones primarias; `--success` (abierto/pagado); `--warning` (saldo pendiente); `--danger` (bloqueos/errores).
 - Tipografía: `font-sans` para UI; **montos y fechas en `font-mono` + `.tabular-nums`**.
 
 ### Validaciones críticas
+
 - Dinero como `string` (o centavos); **prohibido sumar/restar con `number` flotante**.
 - Formateo con `Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP' })`.
 - **Bloqueo de cargos si el folio está `CERRADO`** o si ya hubo check-out: UI deshabilitada + alerta roja.
@@ -273,6 +300,7 @@ Presentar la cuenta del huésped: cargos acumulados, pagos aplicados y saldo pen
 - Manejar `400`/`409` mostrando `message` (p. ej. conflicto al postear sobre folio cerrado).
 
 ### Notas técnicas
+
 - Consumir endpoints de folios, cargos y pagos; `ApiError` centralizado.
 - Tras cada mutación, invalidar queries de folio y métricas (TanStack Query) para refrescar saldo y KPIs.
 - El cierre de folio dispara los flujos de facturación (`[SIMULADO]` en DIAN) descritos en §9 de BUSINESS_RULES.
@@ -283,15 +311,18 @@ Presentar la cuenta del huésped: cargos acumulados, pagos aplicados y saldo pen
 ## Boceto 4: Campaña CRM
 
 ### Propósito
+
 Gestionar campañas de marketing por canal (email/WhatsApp/SMS) y sus destinatarios, con envíos **simulados** y trazabilidad de estados.
 
 ### Layout
+
 - Cabecera con título, filtros por estado/canal y botón "Crear campaña".
 - **Lista/tabla de campañas** (scroll horizontal en móvil o tarjetas apiladas).
 - **Panel/drawer de detalle** con la lista de destinatarios y sus estados.
 - Formulario de creación/edición en **Modal** (pantalla completa en móvil).
 
 ### Componentes principales
+
 - **CampaignTable**: nombre, canal, estado de campaña (`DRAFT`/`SENT`), fecha, número de destinatarios y badge `[SIMULADO]`.
 - **RecipientsList**: chips por destinatario con estado `PENDING`/`SENT`/`FAILED`.
 - **Buttons**: crear, editar, enviar y cancelar (visibilidad por rol y estado).
@@ -300,6 +331,7 @@ Gestionar campañas de marketing por canal (email/WhatsApp/SMS) y sus destinatar
 - **EmptyState** cuando no hay campañas.
 
 ### Estados
+
 - **Campaña `DRAFT`**: badge gris; editable y enviable.
 - **Campaña `SENT`**: badge `--success`; solo lectura (no editar ni reenviar).
 - **Destinatario `PENDING`**: chip gris.
@@ -310,18 +342,21 @@ Gestionar campañas de marketing por canal (email/WhatsApp/SMS) y sus destinatar
 > Nota: BUSINESS_RULES §5.9 define **estado de campaña `DRAFT`/`SENT`** y, por separado, **estado de destinatario `PENDING`/`SENT`/`FAILED`**. No se deben mezclar en una sola columna.
 
 ### Permisos por rol
+
 - **ADMIN / MANAGER**: crear, editar, enviar y cancelar campañas; ver reportes CRM.
 - **SUPERVISOR**: solo lectura de campañas y destinatarios.
 - **RECEPCIONISTA / CAJERO / HOUSEKEEPING / MESERO**: sin acceso al módulo CRM (o solo lectura si el backend lo permite).
 - La UI oculta acciones no permitidas; el backend sigue siendo la autoridad final (`403`).
 
 ### Paleta y tipografía
+
 - Fondo: `--obsidian-950`; tarjetas/filas `--obsidian-900`; borde `--border`; hover `--obsidian-700`.
 - Texto: `--text-primary` (nombre), `--text-secondary` (metadatos), `--text-muted` (fechas/ayuda).
 - Acentos: `--accent` en CTA; `--success` (`SENT`), `--warning` (badge `[SIMULADO]`), `--danger` (`FAILED`), gris (`PENDING`/`DRAFT`).
 - Tipografía: `font-sans` para UI; fechas y conteos en `font-mono` + `.tabular-nums`.
 
 ### Validaciones críticas
+
 - **Email obligatorio y con formato válido** para destinatarios (requisito DIAN de huésped, BUSINESS_RULES §7.2).
 - Respetar transiciones de estado del backend: solo `DRAFT` puede enviarse/cancelarse; `SENT` es de solo lectura.
 - Badge `[SIMULADO]` visible en toda acción de envío/resultado (BUSINESS_RULES §9).
@@ -329,6 +364,7 @@ Gestionar campañas de marketing por canal (email/WhatsApp/SMS) y sus destinatar
 - Manejar `400`/`409` mostrando `message` (p. ej. envío de campaña ya enviada).
 
 ### Notas técnicas
+
 - El envío usa servicios simulados del backend (`MockEmailService`, etc.); **no hay tráfico real** de email/SMS.
 - Usar `useMutation` + invalidación de queries de campañas tras enviar/editar.
 - Badge `[SIMULADO]` reutiliza el componente `Badge` (§3) con color `--warning`.

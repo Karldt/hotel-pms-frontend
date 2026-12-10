@@ -20,11 +20,13 @@
 
 **Fase 0 cerrada:** 09/12/2026 — base técnica y 4 bocetos documentales completos. Commit atómico `chore(proyecto): cerrar Fase 0 — base técnica del frontend`.
 **Criterios de aceptación Fase 0:**
+
 - `npm run build` pasa sin errores.
 - `npm run lint` pasa sin errores.
 - Proxy redirige `/api/*` a `:9090` y una llamada de prueba (ej. `GET /api/rooms`) responde.
 - Tokens de color/tipografía disponibles como clases/utilidades.
 - Prototipo visual de 4 pantallas (Login, Dashboard, Folio, Campaña CRM) documentado y guía de responsividad disponible (`docs/DISENO_VISUAL_FRONTEND.md`).
+
 ---
 
 ## ⏳ FASE 1: Auth, Layout Obsidian y Dashboard Bento
@@ -39,6 +41,7 @@
 - [ ] Tarea 8: Commit atómico de cierre de Fase 1.
 
 **Criterios de aceptación Fase 1:**
+
 - Login funcional contra `:9090` con usuario admin por defecto.
 - Rutas protegidas redirigen a login si no hay token.
 - Sidebar muestra solo opciones permitidas por rol.
@@ -61,6 +64,7 @@
 - [ ] Tarea 10: Commit atómico de cierre de Fase 2.
 
 **Criterios de aceptación Fase 2:**
+
 - CRUD de habitaciones funcional con estados correctos.
 - Formulario de huésped bloquea check-in si falta documentación de menor o email.
 - Reservas evitan overbooking (feedback del backend).
@@ -83,6 +87,7 @@
 - [ ] Tarea 10: Commit atómico de cierre de Fase 3.
 
 **Criterios de aceptación Fase 3:**
+
 - Folio muestra total/pagado/saldo pendiente.
 - No se puede postear cargo a folio cerrado (UI deshabilitada + mensaje).
 - Split bills calcula correctamente por huésped.
@@ -104,6 +109,7 @@
 - [ ] Tarea 9: Commit atómico de cierre de Fase 4.
 
 **Criterios de aceptación Fase 4:**
+
 - Apertura/cierre de caja funcional con arqueo.
 - Alerta visible si diferencia > $50.000.
 - Métricas se calculan y muestran correctamente.
@@ -124,6 +130,7 @@
 - [ ] Tarea 8: Commit atómico de cierre de Fase 5.
 
 **Criterios de aceptación Fase 5:**
+
 - Reservas de auditorio evitan solapamiento.
 - CRM muestra puntos y tiers correctamente.
 - Campañas muestran badge `[SIMULADO]` y estados de destinatarios.
@@ -142,6 +149,7 @@
 - [ ] Tarea 7: Commit atómico de cierre de Fase 6.
 
 **Criterios de aceptación Fase 6:**
+
 - Night Audit se ejecuta y muestra reporte; re-ejecución no duplica.
 - Log de auditoría visible solo para `ADMIN`/`MANAGER`/`SUPERVISOR`.
 - Reportes exportables.
@@ -160,6 +168,7 @@
 - [ ] Tarea 7: Commit final de cierre del frontend.
 
 **Criterios de aceptación Fase 7:**
+
 - Flujos E2E completos pasan contra backend en `:9090`.
 - Normatividad colombiana validada.
 - Seguridad por rol validada.

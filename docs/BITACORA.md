@@ -7,16 +7,19 @@
 ## 🗓️ Última actualización
 
 ### Sesión 27/11/2026
+
 - **Fecha:** 27 de noviembre de 2026
 - **Sesión:** Complemento documental — diseño visual frontend, protocolo de 8 fases y verificación de build
 - **Duración:** Sesión de gobernanza documental (sin cambios en `src/`)
 
 ### Sesión 03/12/2026
+
 - **Fecha:** 03 de diciembre de 2026
 - **Sesión:** Validación Fase 0 Tarea 2 — proxy Vite `/api -> http://localhost:9090`
 - **Duración:** Sesión de validación técnica + actualización documental (sin cambios en `src/`)
 
 ### Sesión 03/12/2026 (Tarea 3)
+
 - **Fecha:** 03 de diciembre de 2026
 - **Sesión:** Fase 0 Tarea 3 — tokens de diseño Obsidian en `src/index.css`
 - **Duración:** Implementación quirúrgica + verificación build/lint
@@ -26,6 +29,7 @@
   - Próxima acción: Tarea 4 (fuentes Plus Jakarta Sans + JetBrains Mono).
 
 ### Sesión 09/12/2026 — Cierre de Fase 0
+
 - **Fecha:** 09 de diciembre de 2026
 - **Sesión:** Cierre de Fase 0 — T4 (fuentes), T5 (cliente HTTP), T6 (Router + TanStack Query), T7 (Prettier), T9 (4 bocetos), T8 (cierre documental + commit).
 - **Hitos:**
@@ -54,6 +58,7 @@
 **Qué es:** Frontend web del PMS + CRM para un hotel boutique de 50 habitaciones, con restaurante, bar y auditorio para eventos, bajo el diseño "Obsidian Hospitality OS".
 
 **Stack confirmado:**
+
 - Frontend: React 19 + TypeScript + Vite 8 + Tailwind CSS v4 + TanStack Query v5 + React Router v7.
 - Backend (externo, ya completado): Java 21 + Spring Boot en `http://localhost:9090` (Fases 0–12, 81 tests verdes, migraciones V1–V23).
 - Build: `npm run build` (`tsc -b && vite build`), `npm run lint`.
@@ -67,6 +72,7 @@
 ## ⚠️ REGLA DE ORO (innegociable)
 
 Toda intervención debe ser **QUIRÚRGICA Y MÍNIMA**. Lo que funciona NO se toca.
+
 1. LEE el archivo completo antes de editar.
 2. ANÁLISIS DE IMPACTO obligatorio antes de ejecutar.
 3. PLANIFICA y ESPERA aprobación explícita.
@@ -78,16 +84,16 @@ Toda intervención debe ser **QUIRÚRGICA Y MÍNIMA**. Lo que funciona NO se toc
 
 ## 📊 Estado de Fases
 
-| Fase | Descripción | Estado |
-|------|-------------|--------|
-| **0** | Gobernanza y Base Técnica | ✅ COMPLETADA (09/12/2026) |
-| **1** | Auth, Layout Obsidian y Dashboard Bento | ⬜ PENDIENTE |
-| **2** | Habitaciones, Huéspedes/TRA y Reservas | ⬜ PENDIENTE |
-| **3** | Folios, Cargos/Split, Pagos y Facturación | ⬜ PENDIENTE |
-| **4** | Caja y Restaurante/Bar | ⬜ PENDIENTE |
-| **5** | Auditorios y CRM Core/Marketing | ⬜ PENDIENTE |
-| **6** | Night Audit, Reportes y Usuarios | ⬜ PENDIENTE |
-| **7** | Integración E2E contra :9090 y cierre | ⬜ PENDIENTE |
+| Fase  | Descripción                               | Estado                     |
+| ----- | ----------------------------------------- | -------------------------- |
+| **0** | Gobernanza y Base Técnica                 | ✅ COMPLETADA (09/12/2026) |
+| **1** | Auth, Layout Obsidian y Dashboard Bento   | ⬜ PENDIENTE               |
+| **2** | Habitaciones, Huéspedes/TRA y Reservas    | ⬜ PENDIENTE               |
+| **3** | Folios, Cargos/Split, Pagos y Facturación | ⬜ PENDIENTE               |
+| **4** | Caja y Restaurante/Bar                    | ⬜ PENDIENTE               |
+| **5** | Auditorios y CRM Core/Marketing           | ⬜ PENDIENTE               |
+| **6** | Night Audit, Reportes y Usuarios          | ⬜ PENDIENTE               |
+| **7** | Integración E2E contra :9090 y cierre     | ⬜ PENDIENTE               |
 
 ### Hito 27/11/2026 — Complemento documental (sin código)
 
@@ -105,6 +111,7 @@ Toda intervención debe ser **QUIRÚRGICA Y MÍNIMA**. Lo que funciona NO se toc
 - Próxima acción: Tarea 3 (tokens Obsidian `@theme` en `src/index.css` + fuentes + `.tabular-nums`).
 
 ### Detalle Fase 0:
+
 - [x] Tarea 1: Crear documentación base (AGENTS.md, PROJECT.md, BUSINESS_RULES.md, TASKS.md, BITACORA.md, INFORME_PROYECTO.md).
 - [x] Tarea 2: Configurar proxy de Vite `/api -> http://localhost:9090` (validado 2026-12-03).
 - [x] Tarea 3: Definir tokens de diseño Obsidian en `src/index.css` (completado 2026-12-03: 14 tokens `--color-*`, alias `:root`, `.tabular-nums`).
@@ -151,25 +158,27 @@ hotel-pms-frontend/
 
 ## 🧠 Decisiones técnicas clave tomadas
 
-| Decisión | Razón |
-|----------|-------|
-| **Repositorio frontend independiente** | Desacoplar del backend; el backend ya está completo y estable (Fases 0–12). |
-| **Proxy de Vite `/api -> :9090`** | El backend no tiene CORS; el proxy evita problemas de origen cruzado en desarrollo. |
-| **Tailwind CSS v4** | Ya instalado (`@tailwindcss/vite`); tokens vía `@theme` en CSS. |
-| **Dinero como `string`** | Evitar errores de precisión flotante de JavaScript; cálculos autoritativos en backend. |
-| **Fuentes Plus Jakarta Sans + JetBrains Mono** | Identidad visual "Obsidian Hospitality OS"; JetBrains Mono para montos (`.tabular-nums`). |
-| **No modificar `src/`, `package.json`, `vite.config.ts` sin aprobación** | Regla de Oro: cambios quirúrgicos con análisis de impacto. |
+| Decisión                                                                 | Razón                                                                                     |
+| ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| **Repositorio frontend independiente**                                   | Desacoplar del backend; el backend ya está completo y estable (Fases 0–12).               |
+| **Proxy de Vite `/api -> :9090`**                                        | El backend no tiene CORS; el proxy evita problemas de origen cruzado en desarrollo.       |
+| **Tailwind CSS v4**                                                      | Ya instalado (`@tailwindcss/vite`); tokens vía `@theme` en CSS.                           |
+| **Dinero como `string`**                                                 | Evitar errores de precisión flotante de JavaScript; cálculos autoritativos en backend.    |
+| **Fuentes Plus Jakarta Sans + JetBrains Mono**                           | Identidad visual "Obsidian Hospitality OS"; JetBrains Mono para montos (`.tabular-nums`). |
+| **No modificar `src/`, `package.json`, `vite.config.ts` sin aprobación** | Regla de Oro: cambios quirúrgicos con análisis de impacto.                                |
 
 ---
 
 ## 🚀 Punto exacto donde quedamos
 
 **La última acción completada:**
+
 - Fase 0 cerrada (09/12/2026): T4–T9 completadas — fuentes, cliente HTTP, Router+QueryClient, Prettier y 4 bocetos documentales.
 - Verificación técnica: `npm run build` ✅, `npm run lint` ✅, `npx tsc -p tsconfig.app.json --noEmit` ✅.
 - Working tree: commit atómico de cierre de Fase 0 (`chore(proyecto): cerrar Fase 0 — base técnica del frontend`).
 
 **La siguiente acción a ejecutar (Fase 1, Tarea 1):**
+
 1. Crear estructura `src/features/` + `src/components/` y la página de Login (Fase 1).
 2. Requiere análisis de impacto y aprobación explícita antes de modificar archivos.
 
@@ -180,16 +189,19 @@ hotel-pms-frontend/
 ## 📌 Convenciones establecidas
 
 ### Commits:
+
 - Formato: `tipo(alcance): descripción` en español.
 - Tipos usados: `docs`, `feat`, `fix`, `chore`, `refactor`, `test`.
 - Alcances usados: `proyecto`, `auth`, `rooms`, `guests`, `reservations`, `folios`, `payments`, `cashier`, `invoices`, `restaurant`, `auditoriums`, `crm`, `nightaudit`, `reports`, `users`.
 
 ### Archivos:
+
 - Documentación y commits en **español**.
 - Identificadores de código (variables, componentes, tipos) en **inglés**.
 - Paquetes/módulos frontend: `src/features/<dominio>/`.
 
 ### Reglas de negocio:
+
 - Dinero: `string` (o centavos) en frontend; `BigDecimal`/`DECIMAL(12,2)` en backend.
 - Fechas: ISO `YYYY-MM-DD` en transporte; presentación local (`America/Bogota`).
 - DTOs tipados espejo del backend; entidades nunca se exponen.
@@ -230,4 +242,4 @@ hotel-pms-frontend/
 
 ---
 
-*Documento generado por la IA maestra experta para Carlos Javier. Actualizar al final de cada sesión de trabajo.*
+_Documento generado por la IA maestra experta para Carlos Javier. Actualizar al final de cada sesión de trabajo._

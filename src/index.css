@@ -2,7 +2,7 @@
    POR QUÉ: `@import "tailwindcss"` inyecta Preflight (reset), tokens por defecto
             y las utilidades que Tailwind detecte en el código fuente.
    REQUISITO: este import se procesa con el plugin @tailwindcss/vite (ver vite.config.ts). */
-@import "tailwindcss";
+@import 'tailwindcss';
 
 /* QUÉ: define los tokens de color "Obsidian Hospitality OS" en el namespace --color-* de Tailwind v4.
    POR QUÉ: en Tailwind v4, las variables dentro de @theme con prefijo --color-* generan utilidades
@@ -18,20 +18,20 @@
      POR QUÉ: Preflight aplica var(--default-font-family) al <body>; apuntarla a
               --font-sans garantiza Plus Jakarta Sans sin clases manuales. */
   --default-font-family: var(--font-sans);
-  --color-obsidian-950: #0A0E14;
-  --color-obsidian-900: #11161F;
-  --color-obsidian-800: #181F2A;
-  --color-obsidian-700: #222B38;
-  --color-border: #2A3445;
-  --color-text-primary: #E8ECF2;
-  --color-text-secondary: #9AA4B2;
-  --color-text-muted: #6B7280;
-  --color-accent: #D4A574;
+  --color-obsidian-950: #0a0e14;
+  --color-obsidian-900: #11161f;
+  --color-obsidian-800: #181f2a;
+  --color-obsidian-700: #222b38;
+  --color-border: #2a3445;
+  --color-text-primary: #e8ecf2;
+  --color-text-secondary: #9aa4b2;
+  --color-text-muted: #6b7280;
+  --color-accent: #d4a574;
   --color-accent-soft: rgba(212, 165, 116, 0.15);
-  --color-success: #22C55E;
-  --color-warning: #F59E0B;
-  --color-danger: #EF4444;
-  --color-info: #3B82F6;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-info: #3b82f6;
 }
 
 /* QUÉ: expone alias planos (--accent, --border, etc.) que referencian los tokens --color-*.

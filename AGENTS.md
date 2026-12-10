@@ -80,6 +80,7 @@ Toda tarea de diseño/visualización/código sigue estas fases. Las compuertas *
 Tipos aceptados (ENUM del backend): `CEDULA_CIUDADANIA`, `TARJETA_IDENTIDAD`, `REGISTRO_CIVIL`, `CEDULA_EXTRANJERIA`, `PASAPORTE`, `PEP`, `PPT`.
 
 Validación de menor de edad en UI:
+
 - Si `fechaNacimiento` indica < 18 años:
   - EXIGIR `acompanianteAdulto` (nombre y documento).
   - EXIGIR `tipoAutorizacion` (`CON_AMBOS_PADRES`, `CON_UN_PADRE`, `CON_TERCERO`).
@@ -95,6 +96,7 @@ Validación de menor de edad en UI:
 ### 3. Facturación Electrónica (simulación DIAN)
 
 Mostrar desglose de impuestos en la vista de factura:
+
 - IVA: 19% sobre base gravable.
 - ICA: 9.68‰ (Bogotá) — configurable por municipio.
 - Impuesto de Turismo: 4% (solo ciudades turísticas) — configurable.
@@ -109,15 +111,15 @@ Flujo marcado con badge `[SIMULADO]`: generación de XML UBL 2.1, firma digital,
 
 ### 5. Permisos por rol (UI)
 
-| Rol | Alcance en UI |
-|---|---|
-| `ADMIN` | Acceso total; configuraciones críticas e impuestos/resolución DIAN. |
-| `MANAGER` | Autorizar ajustes de caja > $50.000; reportes gerenciales. |
-| `SUPERVISOR` | Autorizar devoluciones; ver log de auditoría. |
-| `RECEPCIONISTA` | Check-in/out, crear reservas, cobrar. |
-| `CAJERO` | Operaciones de caja (apertura, cierre, arqueo). |
-| `HOUSEKEEPING` | Cambiar estado de habitaciones. |
-| `MESERO` | Crear pedidos de restaurante/bar, charge to room. |
+| Rol             | Alcance en UI                                                       |
+| --------------- | ------------------------------------------------------------------- |
+| `ADMIN`         | Acceso total; configuraciones críticas e impuestos/resolución DIAN. |
+| `MANAGER`       | Autorizar ajustes de caja > $50.000; reportes gerenciales.          |
+| `SUPERVISOR`    | Autorizar devoluciones; ver log de auditoría.                       |
+| `RECEPCIONISTA` | Check-in/out, crear reservas, cobrar.                               |
+| `CAJERO`        | Operaciones de caja (apertura, cierre, arqueo).                     |
+| `HOUSEKEEPING`  | Cambiar estado de habitaciones.                                     |
+| `MESERO`        | Crear pedidos de restaurante/bar, charge to room.                   |
 
 Solo `ADMIN`, `MANAGER`, `SUPERVISOR` pueden ver el log de auditoría completo. Solo `ADMIN` modifica configuraciones de impuestos y resolución DIAN.
 

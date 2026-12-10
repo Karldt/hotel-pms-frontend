@@ -1,7 +1,7 @@
 # 📋 Plan de Trabajo — Hotel PMS Frontend (Obsidian Hospitality OS)
 
 > Última actualización: 09/12/2026
-> Estado: Fase 0 (Gobernanza y Base Técnica) **COMPLETADA** (09/12/2026). Fase 1 en preparación. Backend (hotel-pms) completado Fases 0–12 (81 tests verdes, migraciones V1–V23).
+> Estado: Fase 0 (Gobernanza y Base Técnica) **COMPLETADA** (09/12/2026). Fase 1 en curso (Tarea 1 completada 10/12/2026). Backend (hotel-pms) completado Fases 0–12 (81 tests verdes, migraciones V1–V23).
 > Documento maestro: `docs/BUSINESS_RULES.md` (leer antes de codificar).
 
 ---
@@ -31,7 +31,7 @@
 
 ## ⏳ FASE 1: Auth, Layout Obsidian y Dashboard Bento
 
-- [ ] Tarea 1: Página de Login (formulario, validación, llamada `POST /api/auth/login`, almacenamiento de JWT).
+- [x] Tarea 1: Página de Login (formulario, validación, llamada `POST /api/auth/login`, almacenamiento de JWT). ✅ Completada 10/12/2026. Login funcional contra :9090 con admin/admin123.
 - [ ] Tarea 2: Manejo de sesión (contexto de auth, protección de rutas por rol).
 - [ ] Tarea 3: Layout Obsidian: `AppShell`, `Sidebar`, `Topbar`, navegación por rol.
 - [ ] Tarea 4: Dashboard Bento (KPIs: ocupación, ADR, RevPAR, ingresos del día; accesos rápidos).

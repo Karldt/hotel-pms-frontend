@@ -1,7 +1,7 @@
 # 📊 Informe de Estado del Proyecto — Hotel PMS Frontend (Obsidian Hospitality OS)
 
 > Documento ejecutivo vivo. Se actualiza al cerrar cada fase.
-> Fecha de referencia: 2026-12-09.
+> Fecha de referencia: 2026-12-10.
 > Fuentes: `package.json`, `vite.config.ts`, `docs/*`, código fuente React.
 
 ---
@@ -10,7 +10,7 @@
 
 Frontend independiente del PMS + CRM para hotel boutique de 50 habitaciones (restaurante, bar, auditorio) con cumplimiento de normativa colombiana (DIAN, TRA, ESCNNA, Ley 1581/2012) y diseño "Obsidian Hospitality OS".
 
-Estado actual: **Fase 0 (Gobernanza y Base Técnica) COMPLETADA (2026-12-09)** — documentación base, proxy `/api -> http://localhost:9090` **validado**, tokens Obsidian (T3), fuentes y `strict` (T4), cliente HTTP con `ApiError` (T5), Router + TanStack Query (T6), Prettier/ESLint alineados (T7) y 4 bocetos documentales (T9). El backend (`hotel-pms`) está completo (Fases 0–12, 81 tests verdes, migraciones V1–V23) y se consume vía `http://localhost:9090`.
+Estado actual: **Fase 0 (Gobernanza y Base Técnica) COMPLETADA (2026-12-09)** — documentación base, proxy `/api -> http://localhost:9090` **validado**, tokens Obsidian (T3), fuentes y `strict` (T4), cliente HTTP con `ApiError` (T5), Router + TanStack Query (T6), Prettier/ESLint alineados (T7) y 4 bocetos documentales (T9). El backend (`hotel-pms`) está completo (Fases 0–12, 81 tests verdes, migraciones V1–V23) y se consume vía `http://localhost:9090`. **Fase 1, Tarea 1 (Login) COMPLETADA (10/12/2026):** formulario, validación cliente, `POST /api/auth/login`, JWT en `sessionStorage` y rutas `/login` + `/dashboard`.
 
 ---
 
@@ -49,8 +49,8 @@ Patrón: **feature-based**. La lógica de negocio vive en el backend; el fronten
 | Carpeta           | Estado                                                            |
 | ----------------- | ----------------------------------------------------------------- |
 | `src/app/`        | ✅ Implementado base (providers, router); layout pendiente Fase 1 |
-| `src/components/` | ⏳ Pendiente (UI reutilizable)                                    |
-| `src/features/`   | ⏳ Pendiente (Fase 1+)                                            |
+| `src/components/` | 🟡 En curso (Button, Input — 10/12/2026)                          |
+| `src/features/`   | 🟡 En curso (`auth/` — Login, 10/12/2026)                         |
 | `src/hooks/`      | ⏳ Pendiente                                                      |
 | `src/lib/`        | ✅ Implementado base (httpClient, ApiError, queryClient)          |
 | `src/types/`      | ✅ Implementado base (DTOs base)                                  |
@@ -67,7 +67,7 @@ Patrón: **feature-based**. La lógica de negocio vive en el backend; el fronten
 | Módulo                                    | Fase | Estado                     |
 | ----------------------------------------- | ---- | -------------------------- |
 | Gobernanza y Base Técnica                 | 0    | ✅ Completada (09/12/2026) |
-| Auth, Layout Obsidian y Dashboard Bento   | 1    | ⏳ Pendiente               |
+| Auth, Layout Obsidian y Dashboard Bento   | 1    | 🟡 En curso (T1 Login ✅ 10/12/2026) |
 | Habitaciones, Huéspedes/TRA y Reservas    | 2    | ⏳ Pendiente               |
 | Folios, Cargos/Split, Pagos y Facturación | 3    | ⏳ Pendiente               |
 | Caja y Restaurante/Bar                    | 4    | ⏳ Pendiente               |
@@ -79,7 +79,7 @@ Patrón: **feature-based**. La lógica de negocio vive en el backend; el fronten
 
 ## 5. Endpoints integrados
 
-Aún no se ha integrado ningún endpoint. El backend expone (referencia para fases posteriores):
+Integrado y verificado: **`POST /api/auth/login`** (10/12/2026; 200 `{token}`, 400 validación, 401 credenciales). El backend expone además (referencia para fases posteriores):
 
 - Auth: `/api/auth`
 - Habitaciones: `/api/rooms`
@@ -135,14 +135,16 @@ Aún no se ha integrado ningún endpoint. El backend expone (referencia para fas
 - El frontend asume que el backend está corriendo en `http://localhost:9090`; si no, las llamadas fallarán.
 - Los cálculos de dinero/impuestos son autoridad del backend; el frontend solo muestra.
 - Los flujos DIAN/email/campañas CRM son simulación y deben llevar badge `[SIMULADO]`.
+- **JWT sin roles** (claims `sub/iat/exp`): las guardas por rol requieren endpoint `/me` o un claim adicional.
+- **Sin `refresh`/`logout`**: el token dura 24 h; el logout consiste en borrar el token de `sessionStorage`.
 
 ---
 
 ## 9. Próximos pasos
 
 1. ✅ Fase 0 completada (T1–T9): documentación, proxy, tokens, fuentes, cliente HTTP, Router/Query, Prettier y 4 bocetos (09/12/2026).
-2. **Fase 1, Tarea 1:** estructura `src/features/` + `src/components/` y página de Login.
-3. Fase 1, Tarea 2: sesión/JWT y protección de rutas por rol.
+2. ✅ Fase 1, Tarea 1: estructura `src/features/` + `src/components/` y página de Login (completada 10/12/2026).
+3. **Fase 1, Tarea 2:** manejo de sesión (contexto de auth) y guardas por rol.
 4. Fase 1, Tarea 3: layout Obsidian (`AppShell`, `Sidebar`, `Topbar`).
 5. Fase 1, Tarea 4: Dashboard Bento con KPIs reales de `/api/metrics`.
 

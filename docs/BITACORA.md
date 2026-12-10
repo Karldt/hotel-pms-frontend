@@ -242,4 +242,34 @@ hotel-pms-frontend/
 
 ---
 
+### Sesión 10/12/2026 — Fase 0.1 (limpieza) + Parches backend (A y B) + Fase 1 Tarea 1 (Login)
+
+- **Fecha:** 10 de diciembre de 2026
+- **Sesión:** Fase 0.1 (limpieza) + Parches backend (A y B) + Fase 1 Tarea 1 (Login)
+- **Logros:**
+  - Eliminados 5 archivos huérfanos (`App.tsx`, `App.css`, `react.svg`, `vite.svg`, `hero.png`).
+  - Backend **Parche A**: `BadCredentialsException` mapeada a **401** (antes 500).
+  - Backend **Parche B**: `@Valid` + `@NotBlank` en `LoginRequest` para **400**.
+  - Frontend: Login completo con 7 archivos nuevos.
+  - Contrato de autenticación verificado en vivo (5/5 pruebas HTTP).
+- **Archivos creados en frontend:**
+  - `src/features/auth/types.ts`
+  - `src/features/auth/api.ts`
+  - `src/lib/auth/tokenStorage.ts`
+  - `src/components/Button.tsx`
+  - `src/components/Input.tsx`
+  - `src/features/auth/LoginForm.tsx`
+  - `src/features/auth/LoginPage.tsx`
+- **Archivos modificados:**
+  - `src/app/router.tsx` (rutas `/login` y `/dashboard`).
+  - `src/components/Button.tsx` (corrección token `obsidian-600` → `800`).
+- **Verificaciones:** `tsc -b`, `vite build` y `lint` en verde.
+- **Próximo punto de retoma:** Fase 1, Tarea 2 (manejo de sesión y guardas por rol).
+- **Notas técnicas:**
+  - `npm run build` falla en PowerShell por `&&` (usar `tsc -b` + `vite build` por separado).
+  - JWT sin roles (el backend no los incluye; requiere endpoint `/me` o claim).
+  - Sin endpoints `refresh`/`logout` (token 24 h, logout = borrar `sessionStorage`).
+
+---
+
 _Documento generado por la IA maestra experta para Carlos Javier. Actualizar al final de cada sesión de trabajo._

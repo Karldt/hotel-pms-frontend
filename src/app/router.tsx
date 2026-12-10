@@ -3,6 +3,7 @@
 //          por ahora solo hay un placeholder y un 404 (el layout llega en Fase 1).
 
 import { Link, createBrowserRouter } from 'react-router-dom'
+import { LoginPage } from '../features/auth/LoginPage'
 
 // QUÉ: el JSX de cada pantalla se declara inline en `element`.
 // POR QUÉ: este módulo exporta `router` (no un componente); declarar componentes locales
@@ -10,6 +11,21 @@ import { Link, createBrowserRouter } from 'react-router-dom'
 //          archivos extra y mantiene los placeholders simples.
 
 export const router = createBrowserRouter([
+  {
+    path: '/login',
+    element: <LoginPage />,
+  },
+  {
+    path: '/dashboard',
+    element: (
+      <div className="min-h-screen bg-obsidian-950 flex items-center justify-center">
+        <div className="text-center space-y-2">
+          <h1 className="text-2xl font-semibold text-accent">Dashboard</h1>
+          <p className="text-text-secondary">Próximamente</p>
+        </div>
+      </div>
+    ),
+  },
   {
     path: '/',
     element: (

@@ -9,6 +9,15 @@
             automáticamente (ej. bg-obsidian-950, text-accent, border-border), manteniendo una sola
             fuente de verdad para diseño. Valores exactos tomados de docs/PROJECT.md. */
 @theme {
+  /* QUÉ: define las familias tipográficas del proyecto.
+     POR QUÉ: Tailwind v4 genera `font-sans`/`font-mono` desde estos tokens;
+              los montos usarán JetBrains Mono junto a `.tabular-nums` (ver abajo). */
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  /* QUÉ: fija la familia por defecto del documento.
+     POR QUÉ: Preflight aplica var(--default-font-family) al <body>; apuntarla a
+              --font-sans garantiza Plus Jakarta Sans sin clases manuales. */
+  --default-font-family: var(--font-sans);
   --color-obsidian-950: #0A0E14;
   --color-obsidian-900: #11161F;
   --color-obsidian-800: #181F2A;

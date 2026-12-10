@@ -25,6 +25,19 @@
   - Verificaciones: `npx tsc -b` ✅, `npx vite build` ✅ (20 módulos, 10.26 kB CSS), `npm run lint` ✅.
   - Próxima acción: Tarea 4 (fuentes Plus Jakarta Sans + JetBrains Mono).
 
+### Sesión 09/12/2026 — Cierre de Fase 0
+- **Fecha:** 09 de diciembre de 2026
+- **Sesión:** Cierre de Fase 0 — T4 (fuentes), T5 (cliente HTTP), T6 (Router + TanStack Query), T7 (Prettier), T9 (4 bocetos), T8 (cierre documental + commit).
+- **Hitos:**
+  - T4: fuentes Plus Jakarta Sans + JetBrains Mono vía Google Fonts (CDN) en `index.html`; tokens `--font-sans`/`--font-mono` y `--default-font-family` en `src/index.css`; `strict: true` en `tsconfig.app.json` y `tsconfig.node.json`.
+  - T5: cliente HTTP centralizado (`src/lib/api/httpClient.ts`) con `ApiError` (`src/lib/api/ApiError.ts`) y parseo tolerante de `ErrorResponse`.
+  - T6: `QueryClient` singleton con retry selectivo (`src/lib/queryClient.ts`); providers y router (`src/app/providers.tsx`, `src/app/router.tsx`) con `/` y `*`; `src/main.tsx` reemplaza la demo por `Providers`.
+  - T7: Prettier 3.10.2 + eslint-config-prettier 10.2.0; `.prettierrc.json` (Variante B, `semi: false`), `.prettierignore`; integración al final de `eslint.config.js`; scripts `format`/`format:check`.
+  - T9: 4 bocetos documentales (Login, Dashboard, Folio, Campaña CRM) en `docs/DISENO_VISUAL_FRONTEND.md` §Bocetos.
+- **Decisiones clave:** Variante B (`semi: false`) alineada al código real; retry selectivo en `QueryClient` (no reintenta 4xx); JSX inline en `router.tsx` para cumplir `react-refresh/only-export-components`; `endOfLine: "lf"` (CRLF queda para `.gitattributes` futuro).
+- **Verificaciones finales:** `npm run build` ✅, `npm run lint` ✅, `npx tsc -p tsconfig.app.json --noEmit` ✅; `npm run format:check` documenta 12 archivos pendientes de reformateo controlado (no se ejecutó `npm run format`).
+- **Punto de retoma:** Fase 1, Tarea 1 (estructura `src/features/` + `src/components/` y Login).
+
 ---
 
 ## 👤 Usuario
@@ -67,7 +80,7 @@ Toda intervención debe ser **QUIRÚRGICA Y MÍNIMA**. Lo que funciona NO se toc
 
 | Fase | Descripción | Estado |
 |------|-------------|--------|
-| **0** | Gobernanza y Base Técnica | 🟡 EN CURSO (documentación creada) |
+| **0** | Gobernanza y Base Técnica | ✅ COMPLETADA (09/12/2026) |
 | **1** | Auth, Layout Obsidian y Dashboard Bento | ⬜ PENDIENTE |
 | **2** | Habitaciones, Huéspedes/TRA y Reservas | ⬜ PENDIENTE |
 | **3** | Folios, Cargos/Split, Pagos y Facturación | ⬜ PENDIENTE |
@@ -95,19 +108,19 @@ Toda intervención debe ser **QUIRÚRGICA Y MÍNIMA**. Lo que funciona NO se toc
 - [x] Tarea 1: Crear documentación base (AGENTS.md, PROJECT.md, BUSINESS_RULES.md, TASKS.md, BITACORA.md, INFORME_PROYECTO.md).
 - [x] Tarea 2: Configurar proxy de Vite `/api -> http://localhost:9090` (validado 2026-12-03).
 - [x] Tarea 3: Definir tokens de diseño Obsidian en `src/index.css` (completado 2026-12-03: 14 tokens `--color-*`, alias `:root`, `.tabular-nums`).
-- [ ] Tarea 4: Instalar fuentes (Plus Jakarta Sans, JetBrains Mono) y `.tabular-nums`.
-- [ ] Tarea 5: Cliente HTTP centralizado con parseo de `ErrorResponse`.
-- [ ] Tarea 6: Configurar TanStack Query y React Router.
-- [ ] Tarea 7: Configurar ESLint/Prettier.
-- [ ] Tarea 8: Commit atómico de cierre de Fase 0.
-- [x] Tarea 9: Complemento documental — `docs/DISENO_VISUAL_FRONTEND.md` (7 secciones), protocolo de 8 fases en `AGENTS.md`, enlaces en `PROJECT.md` y `TASKS.md` (sin código).
+- [x] Tarea 4: Fuentes Plus Jakarta Sans + JetBrains Mono (CDN) y `.tabular-nums` (09/12/2026).
+- [x] Tarea 5: Cliente HTTP centralizado con parseo de `ErrorResponse` (`src/lib/api/`) (09/12/2026).
+- [x] Tarea 6: TanStack Query + React Router (`src/app/`, `src/lib/queryClient.ts`) (09/12/2026).
+- [x] Tarea 7: ESLint/Prettier (`semi: false`, `format`/`format:check`) (09/12/2026).
+- [x] Tarea 8: Commit atómico de cierre de Fase 0 (09/12/2026).
+- [x] Tarea 9: Guía visual + 4 bocetos (Login, Dashboard, Folio, Campaña CRM) en `docs/DISENO_VISUAL_FRONTEND.md` (09/12/2026).
 
 ---
 
 ## 🏗️ Estructura actual del repositorio
 
-**Rama actual:** (sin commits aún, repositorio independiente recién inicializado)
-**Working tree:** limpio ✅ (sin cambios en `src/`)
+**Rama actual:** `master` (remoto `origin` → https://github.com/Karldt/hotel-pms-frontend.git)
+**Working tree:** commit de cierre de Fase 0 aplicado ✅
 
 ```
 hotel-pms-frontend/
@@ -152,15 +165,15 @@ hotel-pms-frontend/
 ## 🚀 Punto exacto donde quedamos
 
 **La última acción completada:**
-- Fase 0, Tarea 3 (03/12/2026): tokens de diseño Obsidian en `src/index.css` — 14 tokens de color en `@theme` Tailwind v4 (namespace `--color-*`), alias planos en `:root` y clase `.tabular-nums`.
-- Verificación técnica: `npx tsc -b` ✅, `npx vite build` ✅ (20 módulos, 10.26 kB CSS), `npm run lint` ✅.
-- Working tree: `src/index.css` modificado (T3) + actualizaciones documentales pendientes de aprobación/commit.
+- Fase 0 cerrada (09/12/2026): T4–T9 completadas — fuentes, cliente HTTP, Router+QueryClient, Prettier y 4 bocetos documentales.
+- Verificación técnica: `npm run build` ✅, `npm run lint` ✅, `npx tsc -p tsconfig.app.json --noEmit` ✅.
+- Working tree: commit atómico de cierre de Fase 0 (`chore(proyecto): cerrar Fase 0 — base técnica del frontend`).
 
-**La siguiente acción a ejecutar (Fase 0, Tarea 4):**
-1. Instalar/configurar fuentes Plus Jakarta Sans y JetBrains Mono y asegurar `.tabular-nums` en montos/datos (según TASKS T4).
+**La siguiente acción a ejecutar (Fase 1, Tarea 1):**
+1. Crear estructura `src/features/` + `src/components/` y la página de Login (Fase 1).
 2. Requiere análisis de impacto y aprobación explícita antes de modificar archivos.
 
-**⚠️ Nota:** No se ha ejecutado `git commit`. No modificar `src/`, `package.json` ni `vite.config.ts` sin aprobación explícita.
+**⚠️ Nota:** `src/`, `package.json` y `vite.config.ts` no se modifican sin aprobación explícita. Los documentos de `/docs` se actualizan al cerrar cada fase.
 
 ---
 

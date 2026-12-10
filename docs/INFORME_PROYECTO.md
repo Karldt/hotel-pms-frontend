@@ -1,7 +1,7 @@
 # 📊 Informe de Estado del Proyecto — Hotel PMS Frontend (Obsidian Hospitality OS)
 
 > Documento ejecutivo vivo. Se actualiza al cerrar cada fase.
-> Fecha de referencia: 2026-12-03.
+> Fecha de referencia: 2026-12-09.
 > Fuentes: `package.json`, `vite.config.ts`, `docs/*`, código fuente React.
 
 ---
@@ -10,7 +10,7 @@
 
 Frontend independiente del PMS + CRM para hotel boutique de 50 habitaciones (restaurante, bar, auditorio) con cumplimiento de normativa colombiana (DIAN, TRA, ESCNNA, Ley 1581/2012) y diseño "Obsidian Hospitality OS".
 
-Estado actual: **Fase 0 (Gobernanza y Base Técnica) en curso** — documentación base creada (AGENTS.md + 5 docs), proxy `/api -> http://localhost:9090` **validado** y tokens Obsidian/T3 en `src/index.css` completados (2026-12-03). El código fuente (`src/`) mantiene plantilla Vite base con tokens Obsidian aplicados. El backend (`hotel-pms`) está completo (Fases 0–12, 81 tests verdes, migraciones V1–V23) y se consume vía `http://localhost:9090`.
+Estado actual: **Fase 0 (Gobernanza y Base Técnica) COMPLETADA (2026-12-09)** — documentación base, proxy `/api -> http://localhost:9090` **validado**, tokens Obsidian (T3), fuentes y `strict` (T4), cliente HTTP con `ApiError` (T5), Router + TanStack Query (T6), Prettier/ESLint alineados (T7) y 4 bocetos documentales (T9). El backend (`hotel-pms`) está completo (Fases 0–12, 81 tests verdes, migraciones V1–V23) y se consume vía `http://localhost:9090`.
 
 ---
 
@@ -48,17 +48,17 @@ Patrón: **feature-based**. La lógica de negocio vive en el backend; el fronten
 
 | Carpeta | Estado |
 |---|---|
-| `src/app/` | ⏳ Pendiente (router, providers, layout) |
+| `src/app/` | ✅ Implementado base (providers, router); layout pendiente Fase 1 |
 | `src/components/` | ⏳ Pendiente (UI reutilizable) |
-| `src/features/` | ⏳ Pendiente (módulos por dominio) |
+| `src/features/` | ⏳ Pendiente (Fase 1+) |
 | `src/hooks/` | ⏳ Pendiente |
-| `src/lib/` | ⏳ Pendiente (api client, query client, formatters) |
-| `src/types/` | ⏳ Pendiente (DTOs espejo del backend) |
+| `src/lib/` | ✅ Implementado base (httpClient, ApiError, queryClient) |
+| `src/types/` | ✅ Implementado base (DTOs base) |
 
 ### Integración
 
 - Proxy de Vite `/api -> http://localhost:9090` ✅ configurado y validado (2026-12-03; 403 Spring Security confirma paso por proxy).
-- Cliente HTTP centralizado con parseo de `ErrorResponse` (por implementar, Fase 0 Tarea 5).
+- Cliente HTTP centralizado con parseo de `ErrorResponse` ✅ implementado (T5: `src/lib/api/httpClient.ts`, `src/lib/api/ApiError.ts`).
 
 ---
 
@@ -66,7 +66,7 @@ Patrón: **feature-based**. La lógica de negocio vive en el backend; el fronten
 
 | Módulo | Fase | Estado |
 |---|---|---|
-| Gobernanza y Base Técnica | 0 | 🔄 En curso (docs, proxy validado, tokens T3) |
+| Gobernanza y Base Técnica | 0 | ✅ Completada (09/12/2026) |
 | Auth, Layout Obsidian y Dashboard Bento | 1 | ⏳ Pendiente |
 | Habitaciones, Huéspedes/TRA y Reservas | 2 | ⏳ Pendiente |
 | Folios, Cargos/Split, Pagos y Facturación | 3 | ⏳ Pendiente |
@@ -103,9 +103,11 @@ Aún no se ha integrado ningún endpoint. El backend expone (referencia para fas
 
 ## 6. Estado de builds y pruebas
 
-- `npm run build`: ✅ Pasa (plantilla Vite por defecto, sin cambios en `src/`).
-- `npm run lint`: ✅ Pasa (plantilla Vite por defecto).
+- `npm run build`: ✅ Pasa (`tsc -b && vite build`, T4–T9).
+- `npm run lint`: ✅ Pasa (0 errores; Prettier integrado vía `eslint-config-prettier`).
+- `npx tsc -p tsconfig.app.json --noEmit`: ✅ Pasa con `strict: true`.
 - Tests: ⏳ No hay tests aún (se agregarán por fase).
+- `npm run format:check`: ⚠️ 12 archivos de plantilla/docs pendientes de reformateo controlado (no se ejecutó `npm run format`).
 - Proxy `/api`: ✅ Configurado y validado (2026-12-03; `GET /api/rooms` vía `:5173` → 403 Spring Security).
 
 ---
@@ -115,7 +117,7 @@ Aún no se ha integrado ningún endpoint. El backend expone (referencia para fas
 | Hito | Fecha | Estado |
 |---|---|---|
 | Creación de estructura documental base | 26/11/2026 | ✅ Completado |
-| Fase 0: Gobernanza y Base Técnica | — | 🔄 En curso |
+| Fase 0: Gobernanza y Base Técnica | 09/12/2026 | ✅ Completado |
 | Fase 1: Auth, Layout Obsidian y Dashboard Bento | — | ⏳ Pendiente |
 | Fase 2: Habitaciones, Huéspedes/TRA y Reservas | — | ⏳ Pendiente |
 | Fase 3: Folios, Cargos/Split, Pagos y Facturación | — | ⏳ Pendiente |
@@ -129,7 +131,7 @@ Aún no se ha integrado ningún endpoint. El backend expone (referencia para fas
 ## 8. Observaciones y riesgos
 
 - El backend no tiene CORS: el consumo debe hacerse siempre vía proxy de Vite en desarrollo.
-- `src/index.css` fue modificado en T3 (tokens Obsidian) con aprobación explícita; `package.json` y `vite.config.ts` sin cambios no aprobados. Cualquier cambio adicional requiere aprobación (Regla de Oro).
+- Los cambios de Fase 0 (T3–T9) se aplicaron con aprobación explícita; cualquier cambio adicional requiere aprobación (Regla de Oro).
 - El frontend asume que el backend está corriendo en `http://localhost:9090`; si no, las llamadas fallarán.
 - Los cálculos de dinero/impuestos son autoridad del backend; el frontend solo muestra.
 - Los flujos DIAN/email/campañas CRM son simulación y deben llevar badge `[SIMULADO]`.
@@ -138,11 +140,11 @@ Aún no se ha integrado ningún endpoint. El backend expone (referencia para fas
 
 ## 9. Próximos pasos
 
-1. ✅ Configurar y validar proxy de Vite `/api -> http://localhost:9090` (Fase 0 Tarea 2, completado 2026-12-03).
-2. ✅ Definir tokens de diseño Obsidian en `src/index.css` (Fase 0 Tarea 3, completado 2026-12-03).
-3. Instalar fuentes Plus Jakarta Sans y JetBrains Mono y configurar uso de `.tabular-nums` (Fase 0 Tarea 4).
-4. Crear cliente HTTP centralizado con parseo de `ErrorResponse` (Fase 0 Tarea 5).
-5. Configurar TanStack Query y React Router (Fase 0 Tarea 6).
+1. ✅ Fase 0 completada (T1–T9): documentación, proxy, tokens, fuentes, cliente HTTP, Router/Query, Prettier y 4 bocetos (09/12/2026).
+2. **Fase 1, Tarea 1:** estructura `src/features/` + `src/components/` y página de Login.
+3. Fase 1, Tarea 2: sesión/JWT y protección de rutas por rol.
+4. Fase 1, Tarea 3: layout Obsidian (`AppShell`, `Sidebar`, `Topbar`).
+5. Fase 1, Tarea 4: Dashboard Bento con KPIs reales de `/api/metrics`.
 
 ---
 

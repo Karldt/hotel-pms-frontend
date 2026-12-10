@@ -1,22 +1,24 @@
 # 📋 Plan de Trabajo — Hotel PMS Frontend (Obsidian Hospitality OS)
 
-> Última actualización: 26/11/2026
-> Estado: Fase 0 (Gobernanza y Base Técnica) en curso. Backend (hotel-pms) completado Fases 0–12 (81 tests verdes, migraciones V1–V23).
+> Última actualización: 09/12/2026
+> Estado: Fase 0 (Gobernanza y Base Técnica) **COMPLETADA** (09/12/2026). Fase 1 en preparación. Backend (hotel-pms) completado Fases 0–12 (81 tests verdes, migraciones V1–V23).
 > Documento maestro: `docs/BUSINESS_RULES.md` (leer antes de codificar).
 
 ---
 
-## ✅ FASE 0: Gobernanza y Base Técnica (EN CURSO)
+## ✅ FASE 0: Gobernanza y Base Técnica — COMPLETADA (09/12/2026)
 
 - [x] Tarea 1: Crear documentación base (AGENTS.md, PROJECT.md, BUSINESS_RULES.md, TASKS.md, BITACORA.md, INFORME_PROYECTO.md).
 - [x] Tarea 2: Configurar proxy de Vite `/api -> http://localhost:9090` (validado 2026-12-03: `GET /api/rooms` vía proxy → 403 Spring Security, confirma origen backend).
 - [x] Tarea 3: Definir tokens de diseño Obsidian en `src/index.css` (Tailwind v4 `@theme`) (completado 2026-12-03: 14 tokens `--color-*`, alias `:root`, `.tabular-nums`).
-- [ ] Tarea 4: Instalar fuentes (Plus Jakarta Sans, JetBrains Mono) y configurar `.tabular-nums`.
-- [ ] Tarea 5: Crear cliente HTTP centralizado con parseo de `ErrorResponse` (interceptor).
-- [ ] Tarea 6: Configurar TanStack Query (`QueryClient`) y React Router (rutas base).
-- [ ] Tarea 7: Configurar ESLint/Prettier alineado con convenciones del proyecto.
-- [ ] Tarea 8: Commit atómico de cierre de Fase 0.
-- [ ] Tarea 9: Definir guía visual y responsividad (`docs/DISENO_VISUAL_FRONTEND.md`) y prototipo visual de 4 pantallas (Login, Dashboard, Folio, Campaña CRM) — solo documentación/diseño, sin código.
+- [x] Tarea 4: Instalar fuentes (Plus Jakarta Sans, JetBrains Mono) y configurar `.tabular-nums` (completado 09/12/2026: Google Fonts CDN + tokens `--font-sans`/`--font-mono`; `strict: true` en tsconfig).
+- [x] Tarea 5: Crear cliente HTTP centralizado con parseo de `ErrorResponse` (completado 09/12/2026: `src/lib/api/httpClient.ts` + `ApiError.ts`).
+- [x] Tarea 6: Configurar TanStack Query (`QueryClient`) y React Router (rutas base) (completado 09/12/2026: `src/lib/queryClient.ts`, `src/app/providers.tsx`, `src/app/router.tsx`).
+- [x] Tarea 7: Configurar ESLint/Prettier alineado con convenciones del proyecto (completado 09/12/2026: Prettier 3.10.2 + eslint-config-prettier 10.2.0; scripts `format`/`format:check`).
+- [x] Tarea 8: Commit atómico de cierre de Fase 0 (09/12/2026).
+- [x] Tarea 9: Definir guía visual y responsividad (`docs/DISENO_VISUAL_FRONTEND.md`) y prototipo visual de 4 pantallas (Login, Dashboard, Folio, Campaña CRM) — solo documentación/diseño, sin código (completado 09/12/2026: 4 bocetos en §Bocetos).
+
+**Fase 0 cerrada:** 09/12/2026 — base técnica y 4 bocetos documentales completos. Commit atómico `chore(proyecto): cerrar Fase 0 — base técnica del frontend`.
 **Criterios de aceptación Fase 0:**
 - `npm run build` pasa sin errores.
 - `npm run lint` pasa sin errores.

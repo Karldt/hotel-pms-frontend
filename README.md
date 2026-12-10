@@ -1,75 +1,44 @@
-# React + TypeScript + Vite
+# Hotel PMS — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sistema de gestión hotelera (PMS + CRM) para un hotel boutique de 50 habitaciones con restaurante, bar y alquiler de auditorio. Interfaz "Obsidian Hospitality OS".
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19 + TypeScript (estricto)
+- Vite 8 + Tailwind CSS v4
+- TanStack Query v5 + React Router v7
+- Prettier + ESLint (flat config)
 
-## React Compiler
+## Backend
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Spring Boot en `http://localhost:9090` (API REST base `/api`). Sin CORS: el consumo se hace vía proxy de Vite (`vite.config.ts`).
 
-## Expanding the ESLint configuration
+## Scripts
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- `npm run dev` — servidor de desarrollo.
+- `npm run build` — typecheck + build (`tsc -b && vite build`).
+- `npm run lint` — ESLint.
+- `npm run format` / `npm run format:check` — Prettier (escribe / verifica).
+- `npm run preview` — previsualiza el build.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Estado
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- **Fase 0 — COMPLETADA (09/12/2026):** base técnica (tokens, fuentes, cliente HTTP, Router + TanStack Query, Prettier/ESLint).
+- **Fase 1 — en desarrollo:** Login/sesión, layout Obsidian y Dashboard Bento.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Documentación
 
-```
+- `docs/PROJECT.md` — proyecto, stack y paleta.
+- `docs/BUSINESS_RULES.md` — contrato UI ↔ backend.
+- `docs/TASKS.md` — roadmap por fases.
+- `docs/DISENO_VISUAL_FRONTEND.md` — diseño, responsividad y 4 bocetos.
+- `docs/INFORME_PROYECTO.md` — informe ejecutivo.
+- `docs/BITACORA.md` — bitácora de sesiones.
+- `AGENTS.md` — reglas y convenciones.
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Convenciones
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+- Dinero como `string` (o centavos); formateo con `Intl.NumberFormat('es-CO')`; cálculos en el backend.
+- Fechas ISO `YYYY-MM-DD`; presentación en `America/Bogota`.
+- Badge `[SIMULADO]` en flujos DIAN/email/campañas CRM.
+- Commits: `tipo(alcance): descripción en español`.

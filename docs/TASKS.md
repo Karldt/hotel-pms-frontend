@@ -37,7 +37,7 @@
 - [x] Tarea 4: Dashboard Bento con KPIs reales de /api/metrics ✅ (10/12/2026). ADR/RevPAR pendientes de backend.
 - [x] Tarea 5: Componentes UI base (Select, Modal, Badge, Table, Toast, Spinner + hook useToast) ✅ (10/12/2026). Toast global → T6.
 - [x] Tarea 6: Manejo de `401` (redirigir a login) y `403` (mensaje de permiso) ✅ (10/12/2026). 404/500/red → deuda.
-- [ ] Tarea 7: Tests de componentes críticos (Login, guardas de rol).
+- [x] Tarea 7: Tests de componentes críticos ✅ (10/12/2026). 9 tests (LoginForm/RequireAuth/AuthContext). Guardas de rol → deuda (backend sin rol).
 - [ ] Tarea 8: Commit atómico de cierre de Fase 1.
 
 **Criterios de aceptación Fase 1:**

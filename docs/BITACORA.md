@@ -378,3 +378,22 @@ _Documento generado por la IA maestra experta para Carlos Javier. Actualizar al 
   - 404/500/red sin toast global (fuera de alcance de T6)
   - Focus trap del Modal es manual (sin librería)
   - Select nativo: las `<option>` dependen del navegador
+
+### Sesión 10/12/2026 — T7 Tests de componentes críticos completada
+
+- **Fecha:** 10/12/2026 (noche)
+- **Intervención:** T7 - Tests de componentes críticos (Login, guard de token, AuthContext)
+- **Dependencias instaladas:** vitest@5.1.2, @testing-library/react@16.3.3, @testing-library/jest-dom@8.0.0, @testing-library/user-event@14.6.15, jsdom@31.2.0
+- **Archivos creados (5):**
+  - vitest.config.ts (configuración aislada, no toca vite.config.ts)
+  - src/test/setup.ts (matchers jest-dom + cleanup + sessionStorage.clear)
+  - src/features/auth/LoginForm.test.tsx (5 tests: vacíos, éxito, 401, 400, red)
+  - src/app/guards/RequireAuth.test.tsx (2 tests: sin token → /login, con token → contenido)
+  - src/features/auth/AuthContext.test.tsx (2 tests: estado inicial, login actualiza)
+- **Archivos modificados (2):** package.json (scripts test/test:watch + devDependencies), package-lock.json
+- **Validación:** npm run test ✅ (9/9), tsc ✅, lint ✅, build ✅
+- **Deuda técnica registrada:**
+  - "Guardas de rol" no testeadas (bloqueadas por backend: JWT sin rol)
+  - Logout no testeado (jsdom no implementa window.location.href)
+  - Cobertura/CI no configuradas (fuera de alcance T7)
+  - Vulnerabilidades npm audit (2 dev tooling, no runtime)

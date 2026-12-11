@@ -151,3 +151,27 @@ Integrado y verificado: **`POST /api/auth/login`** (10/12/2026; 200 `{token}`, 4
 ---
 
 _Informe generado a partir del estado real del repositorio. Se actualiza al cerrar cada fase._
+
+### Estado al 10/12/2026
+
+**Fase 0:** Completada ✅
+
+**Fase 1 — Avance:**
+- T1 Login: ✅ Funcional (admin/admin123 contra :9090)
+- T2-técnica (JWT interceptor en httpClient): ✅ Validación técnica OK
+- T6-parcial (401/403 global en queryClient): ✅ Validación técnica OK
+- T3 AppShell base: ✅ Componentes creados | Integración al router ⏳ pendiente
+- T2 completa (auth context + guards): ⏳ pendiente
+- T4 Dashboard Bento: ⏳ pendiente
+- T5 Componentes UI: ⏳ pendiente
+
+**Validaciones realizadas:**
+- npx tsc -b ✅
+- npx vite build ✅
+- npm run lint ✅
+- Login en navegador: ✅ funcional
+- Tema Obsidian: ✅ aplicado correctamente
+
+**Brechas pendientes:**
+- T3 no integrada al router (validación visual pendiente)
+- T2/T6 sin validación funcional en flujo real (pendiente ruta protegida con datos)

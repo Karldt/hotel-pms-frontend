@@ -397,3 +397,29 @@ _Documento generado por la IA maestra experta para Carlos Javier. Actualizar al 
   - Logout no testeado (jsdom no implementa window.location.href)
   - Cobertura/CI no configuradas (fuera de alcance T7)
   - Vulnerabilidades npm audit (2 dev tooling, no runtime)
+
+### Sesión 10/12/2026 — Cierre de Fase 1 (Auth, Layout Obsidian y Dashboard Bento)
+
+- **Fecha:** 10/12/2026 (noche)
+- **Intervención:** T8 - Cierre de Fase 1
+- **Alcance cerrado (T1–T7):** Login, AuthContext + RequireAuth (token), AppShell/Sidebar/Topbar,
+  Dashboard Bento con KPIs reales de /api/metrics, 6 componentes UI base, toast global 401/403,
+  9 tests (LoginForm/RequireAuth/AuthContext).
+- **Verificación global:** npm run test ✅ (9/9), npx tsc -b ✅, npm run lint ✅, npx vite build ✅.
+- **Repositorio:** working tree limpio, master sincronizado con origin/master.
+- **Criterios de aceptación Fase 1:**
+  - Login contra :9090 ✅
+  - Rutas protegidas por token ✅
+  - Dashboard con KPIs reales ✅
+  - build/lint en verde ✅
+  - Sidebar por rol ❌ NO cumplido (JWT sin rol; menú placeholder) → brecha documentada
+- **Estado:** Fase 1 cerrada como **MVP con brecha de roles documentada** (bloqueada por backend).
+- **Deuda técnica acumulada (resumen):**
+  - Roles: protección/navegación/filtrado por rol y guardas de rol (JWT sin rol) — backend.
+  - Endpoints ausentes: /me, refresh, logout.
+  - ADR/RevPAR pendientes; "Ingresos del día" no existe (se muestra acumulado).
+  - BigDecimal serializado como number (formatear, no operar).
+  - 404/500/red sin toast global; focus trap Modal manual; Select nativo.
+  - Logout no testeado; cobertura/CI no configuradas.
+  - npm audit: 2 vulns dev-tooling (no runtime); jsdom EBADENGINE en Node 22.16.
+- **Próximo:** Fase 2 (Habitaciones, Huéspedes/TRA y Reservas).

@@ -1,7 +1,7 @@
 # 📋 Plan de Trabajo — Hotel PMS Frontend (Obsidian Hospitality OS)
 
-> Última actualización: 09/12/2026
-> Estado: Fase 0 (Gobernanza y Base Técnica) **COMPLETADA** (09/12/2026). Fase 1 en curso (Tarea 1 completada 10/12/2026). Backend (hotel-pms) completado Fases 0–12 (81 tests verdes, migraciones V1–V23).
+> Última actualización: 10/12/2026
+> Estado: Fase 0 (Gobernanza y Base Técnica) **COMPLETADA** (09/12/2026). Fase 1 **COMPLETADA** (10/12/2026) con brecha de roles documentada. Backend (hotel-pms) completado Fases 0–12 (81 tests verdes, migraciones V1–V23).
 > Documento maestro: `docs/BUSINESS_RULES.md` (leer antes de codificar).
 
 ---
@@ -38,7 +38,7 @@
 - [x] Tarea 5: Componentes UI base (Select, Modal, Badge, Table, Toast, Spinner + hook useToast) ✅ (10/12/2026). Toast global → T6.
 - [x] Tarea 6: Manejo de `401` (redirigir a login) y `403` (mensaje de permiso) ✅ (10/12/2026). 404/500/red → deuda.
 - [x] Tarea 7: Tests de componentes críticos ✅ (10/12/2026). 9 tests (LoginForm/RequireAuth/AuthContext). Guardas de rol → deuda (backend sin rol).
-- [ ] Tarea 8: Commit atómico de cierre de Fase 1.
+- [x] Tarea 8: Commit atómico de cierre de Fase 1 ✅ (10/12/2026). Cierre administrativo de Fase 1.
 
 **Criterios de aceptación Fase 1:**
 

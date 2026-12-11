@@ -10,7 +10,7 @@
 
 Frontend independiente del PMS + CRM para hotel boutique de 50 habitaciones (restaurante, bar, auditorio) con cumplimiento de normativa colombiana (DIAN, TRA, ESCNNA, Ley 1581/2012) y diseño "Obsidian Hospitality OS".
 
-Estado actual: **Fase 0 (Gobernanza y Base Técnica) COMPLETADA (2026-12-09)** — documentación base, proxy `/api -> http://localhost:9090` **validado**, tokens Obsidian (T3), fuentes y `strict` (T4), cliente HTTP con `ApiError` (T5), Router + TanStack Query (T6), Prettier/ESLint alineados (T7) y 4 bocetos documentales (T9). El backend (`hotel-pms`) está completo (Fases 0–12, 81 tests verdes, migraciones V1–V23) y se consume vía `http://localhost:9090`. **Fase 1, Tarea 1 (Login) COMPLETADA (10/12/2026):** formulario, validación cliente, `POST /api/auth/login`, JWT en `sessionStorage` y rutas `/login` + `/dashboard`.
+Estado actual: **Fase 0 (Gobernanza y Base Técnica) COMPLETADA (2026-12-09)** — documentación base, proxy `/api -> http://localhost:9090` **validado**, tokens Obsidian (T3), fuentes y `strict` (T4), cliente HTTP con `ApiError` (T5), Router + TanStack Query (T6), Prettier/ESLint alineados (T7) y 4 bocetos documentales (T9). El backend (`hotel-pms`) está completo (Fases 0–12, 81 tests verdes, migraciones V1–V23) y se consume vía `http://localhost:9090`. **Fase 1 (Auth, Layout Obsidian y Dashboard Bento) COMPLETADA (10/12/2026)** como MVP con brecha de roles documentada: login, AuthContext + RequireAuth (token), AppShell/Sidebar/Topbar, Dashboard Bento con KPIs reales, 6 componentes UI base, toast global 401/403 y 9 tests (Vitest + RTL). Navegación/filtrado por rol pendientes de backend (JWT sin rol).
 
 ---
 
@@ -67,7 +67,7 @@ Patrón: **feature-based**. La lógica de negocio vive en el backend; el fronten
 | Módulo                                    | Fase | Estado                     |
 | ----------------------------------------- | ---- | -------------------------- |
 | Gobernanza y Base Técnica                 | 0    | ✅ Completada (09/12/2026) |
-| Auth, Layout Obsidian y Dashboard Bento   | 1    | 🟡 En curso (T1 Login ✅ 10/12/2026) |
+| Auth, Layout Obsidian y Dashboard Bento   | 1    | ✅ Completada (10/12/2026), brecha de roles |
 | Habitaciones, Huéspedes/TRA y Reservas    | 2    | ⏳ Pendiente               |
 | Folios, Cargos/Split, Pagos y Facturación | 3    | ⏳ Pendiente               |
 | Caja y Restaurante/Bar                    | 4    | ⏳ Pendiente               |
@@ -106,7 +106,7 @@ Integrado y verificado: **`POST /api/auth/login`** (10/12/2026; 200 `{token}`, 4
 - `npm run build`: ✅ Pasa (`tsc -b && vite build`, T4–T9).
 - `npm run lint`: ✅ Pasa (0 errores; Prettier integrado vía `eslint-config-prettier`).
 - `npx tsc -p tsconfig.app.json --noEmit`: ✅ Pasa con `strict: true`.
-- Tests: ⏳ No hay tests aún (se agregarán por fase).
+- Tests: ✅ 9 tests (Vitest 5 + Testing Library): LoginForm, RequireAuth, AuthContext. `npm run test` en verde.
 - `npm run format:check`: ⚠️ 12 archivos de plantilla/docs pendientes de reformateo controlado (no se ejecutó `npm run format`).
 - Proxy `/api`: ✅ Configurado y validado (2026-12-03; `GET /api/rooms` vía `:5173` → 403 Spring Security).
 
@@ -118,7 +118,7 @@ Integrado y verificado: **`POST /api/auth/login`** (10/12/2026; 200 `{token}`, 4
 | ------------------------------------------------- | ---------- | ------------- |
 | Creación de estructura documental base            | 26/11/2026 | ✅ Completado |
 | Fase 0: Gobernanza y Base Técnica                 | 09/12/2026 | ✅ Completado |
-| Fase 1: Auth, Layout Obsidian y Dashboard Bento   | —          | ⏳ Pendiente  |
+| Fase 1: Auth, Layout Obsidian y Dashboard Bento   | 10/12/2026 | ✅ Completado |
 | Fase 2: Habitaciones, Huéspedes/TRA y Reservas    | —          | ⏳ Pendiente  |
 | Fase 3: Folios, Cargos/Split, Pagos y Facturación | —          | ⏳ Pendiente  |
 | Fase 4: Caja y Restaurante/Bar                    | —          | ⏳ Pendiente  |
@@ -143,35 +143,38 @@ Integrado y verificado: **`POST /api/auth/login`** (10/12/2026; 200 `{token}`, 4
 ## 9. Próximos pasos
 
 1. ✅ Fase 0 completada (T1–T9): documentación, proxy, tokens, fuentes, cliente HTTP, Router/Query, Prettier y 4 bocetos (09/12/2026).
-2. ✅ Fase 1, Tarea 1: estructura `src/features/` + `src/components/` y página de Login (completada 10/12/2026).
-3. **Fase 1, Tarea 2:** manejo de sesión (contexto de auth) y guardas por rol.
-4. Fase 1, Tarea 3: layout Obsidian (`AppShell`, `Sidebar`, `Topbar`).
-5. Fase 1, Tarea 4: Dashboard Bento con KPIs reales de `/api/metrics`.
+2. ✅ Fase 1 completada (T1–T8): Login, AuthContext + RequireAuth (token), AppShell/Sidebar/Topbar, Dashboard Bento, componentes UI base, toast 401/403 y 9 tests (10/12/2026). Brecha de roles documentada.
+3. **Fase 2:** Habitaciones, Huéspedes/TRA y Reservas.
 
 ---
 
 _Informe generado a partir del estado real del repositorio. Se actualiza al cerrar cada fase._
 
-### Estado al 10/12/2026
+### Cierre de Fase 1 al 10/12/2026
 
 **Fase 0:** Completada ✅
+**Fase 1:** Completada ✅ (MVP con brecha de roles documentada)
 
-**Fase 1 — Avance:**
-- T1 Login: ✅ Funcional (admin/admin123 contra :9090)
-- T2-técnica (JWT interceptor en httpClient): ✅ Validación técnica OK
-- T6-parcial (401/403 global en queryClient): ✅ Validación técnica OK
-- T3 AppShell base: ✅ Componentes creados | Integración al router ⏳ pendiente
-- T2 completa (auth context + guards): ⏳ pendiente
-- T4 Dashboard Bento: ⏳ pendiente
-- T5 Componentes UI: ⏳ pendiente
+**Logros T1–T7:**
+- T1 Login: ✅ funcional contra :9090 (admin/admin123)
+- T2 AuthContext + RequireAuth (token): ✅
+- T3 AppShell/Sidebar/Topbar integrado al router: ✅
+- T4 Dashboard Bento con KPIs reales de /api/metrics: ✅
+- T5 6 componentes UI base + hook useToast: ✅
+- T6 toast global 401/403: ✅
+- T7 9 tests (LoginForm/RequireAuth/AuthContext): ✅
 
-**Validaciones realizadas:**
-- npx tsc -b ✅
-- npx vite build ✅
-- npm run lint ✅
-- Login en navegador: ✅ funcional
-- Tema Obsidian: ✅ aplicado correctamente
+**Validaciones:**
+- npm run test ✅ (9/9) · npx tsc -b ✅ · npm run lint ✅ · npx vite build ✅
+- Working tree limpio, master sincronizado con origin/master
 
-**Brechas pendientes:**
-- T3 no integrada al router (validación visual pendiente)
-- T2/T6 sin validación funcional en flujo real (pendiente ruta protegida con datos)
+**Deudas técnicas acumuladas:**
+- Roles (protección/navegación/filtrado/guardas) bloqueados por backend: JWT sin rol
+- Endpoints ausentes: /me, refresh, logout
+- ADR/RevPAR pendientes; "Ingresos del día" no existe (se muestra acumulado)
+- BigDecimal serializado como number (formatear, no operar)
+- 404/500/red sin toast global; focus trap Modal manual; Select nativo
+- Logout no testeado; cobertura/CI no configuradas
+- npm audit: 2 vulns dev-tooling (no runtime); jsdom EBADENGINE en Node 22.16
+
+**Próxima fase:** Fase 2 — Habitaciones, Huéspedes/TRA y Reservas

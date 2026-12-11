@@ -1,6 +1,7 @@
 // QUÉ: layout base de la aplicación (shell) con sidebar + área principal.
 // POR QUÉ: centraliza la estructura visual Obsidian para reutilizarla en pantallas autenticadas.
 import type { ReactNode } from 'react'
+import { Outlet } from 'react-router-dom'
 import { Sidebar } from './Sidebar'
 import { Topbar } from './Topbar'
 
@@ -37,7 +38,9 @@ export function AppShell({ children }: AppShellProps) {
 
         {/* QUÉ: contenedor del contenido de la vista.
             POR QUÉ: reserva el espacio donde se renderizarán las pantallas internas del PMS. */}
-        <main style={{ padding: '24px', color: 'var(--color-text-primary)' }}>{children}</main>
+        <main style={{ padding: '24px', color: 'var(--color-text-primary)' }}>
+          {children ?? <Outlet />}
+        </main>
       </div>
     </div>
   )

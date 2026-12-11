@@ -305,3 +305,17 @@ _Documento generado por la IA maestra experta para Carlos Javier. Actualizar al 
 - **Verificación técnica:** npx tsc -b ✅, npm run lint ✅, npx vite build ✅
 - **Validación visual:** PENDIENTE (componentes no integrados al router aún)
 - **Nota:** T3 en TASKS.md incluye "navegación por rol" que requiere integración con router.tsx y guards. Esa parte queda pendiente para siguiente intervención.
+
+### Sesión 10/12/2026 — Validación visual completa de T2 y T3
+
+- **Fecha:** 10/12/2026 (noche)
+- **Validación visual en navegador (http://localhost:5173):**
+  - /login: tema Obsidian aplicado correctamente ✅
+  - Login admin/admin123: redirige a /dashboard ✅
+  - /dashboard: AppShell visible (Sidebar "Menú (Placeholder)" + Topbar "Hotel PMS") ✅
+  - RequireAuth: protege rutas (sin token → redirige a /login) ✅
+  - AuthContext: sincroniza sesión tras login ✅
+  - Manejo 401/403: ajustado al contrato real del backend ✅
+- **Commits realizados:** C1 (3d77183), C2 (53a5496), C3 (8737e1b), docs (2a54ae9)
+- **Push a GitHub:** ✅ completado
+- **Decisión:** T2 y T3 marcadas como completadas. Siguiente tarea: consultar TASKS.md.

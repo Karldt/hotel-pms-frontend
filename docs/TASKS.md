@@ -49,6 +49,11 @@
 - `npm run build` y `npm run lint` en verde.
 
 ---
+**NOTA DE TRAZABILIDAD (10/12/2026):**
+- Intervención "T2-técnica" (httpClient.ts - JWT automático) ≠ T2 de Fase 1 (auth context + guards).
+- Intervención "T6-parcial" (queryClient.ts - 401/403 global) es prerequisito de T6 de Fase 1.
+- Estas intervenciones son prerequisitos técnicos, no reemplazan las tareas de Fase 1.
+---
 
 ## ⏳ FASE 2: Habitaciones, Huéspedes/TRA y Reservas
 

@@ -273,3 +273,21 @@ hotel-pms-frontend/
 ---
 
 _Documento generado por la IA maestra experta para Carlos Javier. Actualizar al final de cada sesión de trabajo._
+
+### Sesión 10/12/2026 — Intervención T2-técnica (JWT automático)
+
+- **Fecha:** 10/12/2026
+- **Intervención:** T2-técnica (JWT automático en cliente HTTP)
+- **Archivo:** `src/lib/api/httpClient.ts`
+- **Cambio:** interceptor que inyecta automáticamente el JWT desde `sessionStorage` (`tokenStorage`) en cada request cuando no se pasa token explícito.
+- **Verificación:** `npx tsc -b` ✅, `npm run lint` ✅
+- **Nota:** no confundir con T2 de `TASKS.md` (manejo de sesión: contexto de auth + guards por rol).
+
+### Sesión 10/12/2026 — Intervención T6-parcial (manejo global 401/403)
+
+- **Fecha:** 10/12/2026
+- **Intervención:** T6-parcial (manejo global 401/403 en QueryClient)
+- **Archivo:** `src/lib/queryClient.ts`
+- **Cambio:** handler global para errores de API: `401` → limpia token y redirige a `/login`; `403` → `console.warn('No tiene permisos para esta acción')`.
+- **Verificación:** `npx tsc -b` ✅, `npm run lint` ✅
+- **Nota:** UX de mensaje 403 (toast/alerta visible) pendiente en T5/T6 completo.

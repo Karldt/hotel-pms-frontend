@@ -6,6 +6,9 @@ import { MutationCache, QueryCache, QueryClient } from '@tanstack/react-query'
 // QUÉ: acceso al token de sesión para poder limpiarlo ante 401.
 // POR QUÉ: si el backend rechaza el JWT, debemos forzar un estado de sesión consistente.
 import { tokenStorage } from './auth/tokenStorage'
+// QUÉ: store global de notificaciones.
+// POR QUÉ: permite mostrar un toast visible ante 403 de permisos desde código no-React.
+import { pushToast } from './toastStore'
 
 /**
  * QUÉ: manejo global de errores de API para queries/mutations.
@@ -56,6 +59,18 @@ function handleGlobalApiError(error: unknown): void {
   // POR QUÉ: el usuario está autenticado pero no autorizado; no debemos borrar su sesión.
   if (status === 403) {
     console.warn('No tiene permisos para esta acción')
+    // QUÉ: obtiene el mensaje del backend si existe.
+    // POR QUÉ: BUSINESS_RULES §12 manda mostrar ErrorResponse.message; si falta, se usa el texto oficial.
+    const backendMessage =
+      error &&
+      typeof error === 'object' &&
+      'message' in error &&
+      typeof error.message === 'string'
+        ? error.message.trim()
+        : ''
+    // QUÉ: toast visible de error (no bloquea la sesión).
+    // POR QUÉ: hoy solo había console.warn; T6 exige feedback de permiso al usuario.
+    pushToast(backendMessage || 'No tienes permiso para esta acción.', 'error')
   }
 }
 

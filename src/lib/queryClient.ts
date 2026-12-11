@@ -2,9 +2,50 @@
 // POR QUÉ: centraliza la política de reintentos y frescura para todas las consultas;
 //          se exporta como singleton para no duplicar caché entre renders.
 
-import { QueryClient } from '@tanstack/react-query'
+import { MutationCache, QueryCache, QueryClient } from '@tanstack/react-query'
+// QUÉ: acceso al token de sesión para poder limpiarlo ante 401.
+// POR QUÉ: si el backend rechaza el JWT, debemos forzar un estado de sesión consistente.
+import { tokenStorage } from './auth/tokenStorage'
+
+/**
+ * QUÉ: manejo global de errores de API para queries/mutations.
+ * POR QUÉ: centraliza 401/403 sin duplicar lógica en cada hook/pantalla.
+ *          - 401: sesión inválida/expirada -> limpiar token y redirigir a /login.
+ *          - 403: autenticado pero sin permiso -> advertencia no bloqueante.
+ */
+function handleGlobalApiError(error: unknown): void {
+  // QUÉ: lectura defensiva del status porque el error puede ser unknown (red/abort/etc.).
+  // POR QUÉ: evita crashes en el handler global y solo actúa ante ApiError/objetos con status numérico.
+  const status =
+    error && typeof error === 'object' && 'status' in error && typeof error.status === 'number'
+      ? error.status
+      : undefined
+
+  // QUÉ: ante 401 limpiamos sesión local y redirigimos al login.
+  // POR QUÉ: el token ya no es válido; continuar en pantallas protegidas causaría errores en cascada.
+  if (status === 401) {
+    tokenStorage.clear()
+    window.location.href = '/login'
+    return
+  }
+
+  // QUÉ: ante 403 solo informamos por consola.
+  // POR QUÉ: el usuario está autenticado pero no autorizado; no debemos borrar su sesión.
+  if (status === 403) {
+    console.warn('No tiene permisos para esta acción')
+  }
+}
 
 export const queryClient = new QueryClient({
+  // QUÉ: caches globales con onError (mecanismo v5 para errores globales de queries/mutations).
+  // POR QUÉ: en TanStack Query v5 no existe defaultOptions.queries.onError; QueryCache/MutationCache
+  //          es el punto central soportado para manejar 401/403 sin tocar cada hook.
+  queryCache: new QueryCache({
+    onError: (error) => handleGlobalApiError(error),
+  }),
+  mutationCache: new MutationCache({
+    onError: (error) => handleGlobalApiError(error),
+  }),
   defaultOptions: {
     queries: {
       // QUÉ: decide si se reintenta una consulta fallida.

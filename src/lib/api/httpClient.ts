@@ -4,6 +4,9 @@
 
 import { ApiError } from './ApiError'
 import type { ErrorResponse } from '../../types/api'
+// QUÉ: acceso al JWT persistido en sessionStorage tras el login.
+// POR QUÉ: permite inyectar el token automáticamente en cada request sin repetirlo en cada caller.
+import { tokenStorage } from '../auth/tokenStorage'
 
 /** Base relativa: en dev Vite la proxya a http://localhost:9090 (ver vite.config.ts). */
 const BASE_URL = '/api'
@@ -40,10 +43,17 @@ export async function request<T>(
     ...options.headers,
   }
 
-  // QUÉ: inyecta el JWT solo si el caller lo provee.
-  // POR QUÉ: en T5 aún no existe gestión de sesión; el token llegará desde fuera (Fase 1).
-  if (options.token) {
-    headers.Authorization = `Bearer ${options.token}`
+  // QUÉ: lee el token guardado en sesión para usarlo como respaldo.
+  // POR QUÉ: tras login (Fase 1 T1) el JWT se persiste en sessionStorage; así las peticiones
+  //          autenticadas lo envían automáticamente sin que cada caller lo pase.
+  const storedToken = tokenStorage.get()
+  // QUÉ: prioriza el token explícito del caller sobre el almacenado.
+  // POR QUÉ: permite casos especiales (ej. probar otro token) sin romper el comportamiento por defecto.
+  const tokenToUse = options.token ?? storedToken
+  // QUÉ: inyecta el header Authorization solo cuando existe un token usable.
+  // POR QUÉ: evita enviar "Bearer null" y mantiene compatibilidad con endpoints públicos.
+  if (tokenToUse) {
+    headers.Authorization = `Bearer ${tokenToUse}`
   }
 
   let response: Response

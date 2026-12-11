@@ -40,17 +40,17 @@ export const router = createBrowserRouter([
             element: <Navigate to="/dashboard" replace />,
           },
           {
-            // QUÉ: ruta principal del dashboard (placeholder actual).
-            // POR QUÉ: mantiene el contenido existente dentro del layout protegido.
+            // QUÉ: ruta principal del dashboard (T4).
+            // POR QUÉ: `lazy` de React Router v7 carga el chunk del dashboard bajo demanda.
+            //          Se usa el lazy de rutas (no React.lazy) para no declarar componentes
+            //          en este archivo y mantener Fast Refresh + lint en verde.
             path: '/dashboard',
-            element: (
-              <div className="min-h-screen bg-obsidian-950 flex items-center justify-center">
-                <div className="text-center space-y-2">
-                  <h1 className="text-2xl font-semibold text-accent">Dashboard</h1>
-                  <p className="text-text-secondary">Próximamente</p>
-                </div>
-              </div>
-            ),
+            lazy: async () => {
+              const { DashboardPage } = await import(
+                '../features/dashboard/DashboardPage'
+              )
+              return { Component: DashboardPage }
+            },
           },
         ],
       },

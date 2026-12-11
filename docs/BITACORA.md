@@ -291,3 +291,17 @@ _Documento generado por la IA maestra experta para Carlos Javier. Actualizar al 
 - **Cambio:** handler global para errores de API: `401` → limpia token y redirige a `/login`; `403` → `console.warn('No tiene permisos para esta acción')`.
 - **Verificación:** `npx tsc -b` ✅, `npm run lint` ✅
 - **Nota:** UX de mensaje 403 (toast/alerta visible) pendiente en T5/T6 completo.
+
+### Sesión 10/12/2026 — Intervención T3 (AppShell base)
+
+- **Fecha:** 10/12/2026
+- **Intervención:** T3 - Creación de componentes de layout base
+- **Archivos creados:**
+  - src/app/layout/AppShell.tsx
+  - src/app/layout/Sidebar.tsx
+  - src/app/layout/Topbar.tsx
+- **Cambio:** Layout base con sidebar fijo (240px) y topbar (64px) usando tokens Obsidian
+- **Tokens usados:** --color-obsidian-950, --color-obsidian-900, --color-text-primary, --color-border
+- **Verificación técnica:** npx tsc -b ✅, npm run lint ✅, npx vite build ✅
+- **Validación visual:** PENDIENTE (componentes no integrados al router aún)
+- **Nota:** T3 en TASKS.md incluye "navegación por rol" que requiere integración con router.tsx y guards. Esa parte queda pendiente para siguiente intervención.

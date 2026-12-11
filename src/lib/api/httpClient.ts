@@ -115,6 +115,17 @@ export async function request<T>(
     })
   }
 
+  // QUÉ: marca 403 sin body JSON como no autenticado según contrato real del backend.
+  // POR QUÉ: backend devuelve 403 body vacío para token ausente/inválido; debe tratarse como AUTH_REQUIRED.
+  if (response.status === 403) {
+    throw new ApiError({
+      status: response.status,
+      path,
+      code: 'AUTH_REQUIRED',
+      message: 'No autorizado. Inicie sesión.',
+    })
+  }
+
   throw ApiError.fromResponse(response.status, path)
 }
 

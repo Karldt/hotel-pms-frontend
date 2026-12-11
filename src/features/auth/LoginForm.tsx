@@ -3,7 +3,9 @@ import { useNavigate } from 'react-router-dom'
 import { Button } from '../../components/Button'
 import { Input } from '../../components/Input'
 import { login } from './api'
-import { tokenStorage } from '../../lib/auth/tokenStorage'
+// QUÉ: acceso al contexto de autenticación.
+// POR QUÉ: tras login exitoso debemos actualizar el estado React de sesión (Condición 3), no solo storage.
+import { useAuth } from './AuthContext'
 
 /**
  * Formulario de Login.
@@ -12,6 +14,9 @@ import { tokenStorage } from '../../lib/auth/tokenStorage'
  */
 export function LoginForm() {
   const navigate = useNavigate()
+  // QUÉ: hook de sesión para registrar el token en contexto + storage.
+  // POR QUÉ: sincroniza AuthContext y evita que la ruta protegida no detecte la sesión.
+  const { login: setAuthToken } = useAuth()
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -30,7 +35,9 @@ export function LoginForm() {
     setLoading(true)
     try {
       const { token } = await login({ username, password })
-      tokenStorage.set(token)
+      // QUÉ: registra el token en AuthContext (y storage interno del contexto).
+      // POR QUÉ: actualiza el estado React de sesión para que RequireAuth permita el acceso.
+      setAuthToken(token)
       navigate('/dashboard')
     } catch (err: unknown) {
       // Manejo de errores según status real del backend

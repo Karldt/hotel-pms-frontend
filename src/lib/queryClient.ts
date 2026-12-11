@@ -11,7 +11,8 @@ import { tokenStorage } from './auth/tokenStorage'
  * QUÉ: manejo global de errores de API para queries/mutations.
  * POR QUÉ: centraliza 401/403 sin duplicar lógica en cada hook/pantalla.
  *          - 401: sesión inválida/expirada -> limpiar token y redirigir a /login.
- *          - 403: autenticado pero sin permiso -> advertencia no bloqueante.
+ *          - 403 AUTH_REQUIRED (body vacío): no autenticado según contrato real -> redirigir a /login.
+ *          - 403 con permiso denegado real -> advertencia no bloqueante.
  */
 function handleGlobalApiError(error: unknown): void {
   // QUÉ: lectura defensiva del status porque el error puede ser unknown (red/abort/etc.).
@@ -20,16 +21,38 @@ function handleGlobalApiError(error: unknown): void {
     error && typeof error === 'object' && 'status' in error && typeof error.status === 'number'
       ? error.status
       : undefined
+  // QUÉ: lee código interno opcional para diferenciar 403 sin token de 403 por permisos.
+  // POR QUÉ: el backend puede devolver 403 body vacío cuando falta/expira token (B1).
+  const code =
+    error && typeof error === 'object' && 'code' in error && typeof error.code === 'string'
+      ? error.code
+      : undefined
+
+  // QUÉ: evita loops de redirección cuando ya estamos en /login.
+  // POR QUÉ: el manejo global no debe recargar la pantalla de login repetidamente.
+  const isOnLoginPage = window.location.pathname === '/login'
 
   // QUÉ: ante 401 limpiamos sesión local y redirigimos al login.
   // POR QUÉ: el token ya no es válido; continuar en pantallas protegidas causaría errores en cascada.
   if (status === 401) {
-    tokenStorage.clear()
-    window.location.href = '/login'
+    if (!isOnLoginPage) {
+      tokenStorage.clear()
+      window.location.href = '/login'
+    }
     return
   }
 
-  // QUÉ: ante 403 solo informamos por consola.
+  // QUÉ: trata 403 AUTH_REQUIRED como no autenticado (contrato real backend).
+  // POR QUÉ: sin token/token inválido el backend responde 403 con body vacío.
+  if (status === 403 && code === 'AUTH_REQUIRED') {
+    if (!isOnLoginPage) {
+      tokenStorage.clear()
+      window.location.href = '/login'
+    }
+    return
+  }
+
+  // QUÉ: ante 403 sin marca AUTH_REQUIRED solo informamos por consola.
   // POR QUÉ: el usuario está autenticado pero no autorizado; no debemos borrar su sesión.
   if (status === 403) {
     console.warn('No tiene permisos para esta acción')

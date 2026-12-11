@@ -319,3 +319,17 @@ _Documento generado por la IA maestra experta para Carlos Javier. Actualizar al 
 - **Commits realizados:** C1 (3d77183), C2 (53a5496), C3 (8737e1b), docs (2a54ae9)
 - **Push a GitHub:** ✅ completado
 - **Decisión:** T2 y T3 marcadas como completadas. Siguiente tarea: consultar TASKS.md.
+
+### Sesión 10/12/2026 — T4 Dashboard Bento completada
+
+- **Fecha:** 10/12/2026 (noche)
+- **Intervención:** T4 - Dashboard Bento con KPIs reales
+- **Archivos creados:** src/features/dashboard/{types.ts, api.ts, useDashboardMetrics.ts, KpiCard.tsx, DashboardPage.tsx}
+- **Archivos modificados:** src/app/router.tsx (lazy), docs/BACKEND_CONTRACT.md
+- **Endpoint usado:** GET /api/metrics/dashboard (único disponible)
+- **Validación visual:** ✅ Dashboard renderiza 4 KPIs + 4 accesos rápidos + nota ADR/RevPAR
+- **Deuda técnica registrada:**
+  - ADR y RevPAR pendientes de endpoint backend
+  - "Ingresos del día" no existe; se muestra "Ingresos acumulados" (histórico)
+  - Filtrado de KPIs financieros por rol pendiente (JWT sin rol)
+  - BigDecimal serializado como number (no string) — se formatea solo, nunca se opera

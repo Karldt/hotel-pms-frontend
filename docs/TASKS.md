@@ -34,7 +34,7 @@
 - [x] Tarea 1: Página de Login (formulario, validación, llamada `POST /api/auth/login`, almacenamiento de JWT). ✅ Completada 10/12/2026. Login funcional contra :9090 con admin/admin123.
 - [x] T2: Contexto auth + protección por token ✅ (10/12/2026). Protección por rol pendiente (backend no entrega rol).
 - [x] T3: Layout Obsidian: AppShell, Sidebar, Topbar ✅ (10/12/2026). Navegación por rol pendiente.
-- [ ] Tarea 4: Dashboard Bento (KPIs: ocupación, ADR, RevPAR, ingresos del día; accesos rápidos).
+- [x] Tarea 4: Dashboard Bento con KPIs reales de /api/metrics ✅ (10/12/2026). ADR/RevPAR pendientes de backend.
 - [ ] Tarea 5: Componentes UI base (Button, Input, Select, Modal, Badge, Table, Toast, Spinner).
 - [ ] Tarea 6: Manejo de `401` (redirigir a login) y `403` (mensaje de permiso).
 - [ ] Tarea 7: Tests de componentes críticos (Login, guardas de rol).

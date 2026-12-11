@@ -35,7 +35,7 @@
 - [x] T2: Contexto auth + protección por token ✅ (10/12/2026). Protección por rol pendiente (backend no entrega rol).
 - [x] T3: Layout Obsidian: AppShell, Sidebar, Topbar ✅ (10/12/2026). Navegación por rol pendiente.
 - [x] Tarea 4: Dashboard Bento con KPIs reales de /api/metrics ✅ (10/12/2026). ADR/RevPAR pendientes de backend.
-- [ ] Tarea 5: Componentes UI base (Button, Input, Select, Modal, Badge, Table, Toast, Spinner).
+- [x] Tarea 5: Componentes UI base (Select, Modal, Badge, Table, Toast, Spinner + hook useToast) ✅ (10/12/2026). Toast global → T6.
 - [ ] Tarea 6: Manejo de `401` (redirigir a login) y `403` (mensaje de permiso).
 - [ ] Tarea 7: Tests de componentes críticos (Login, guardas de rol).
 - [ ] Tarea 8: Commit atómico de cierre de Fase 1.

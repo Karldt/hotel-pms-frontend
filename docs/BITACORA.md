@@ -333,3 +333,25 @@ _Documento generado por la IA maestra experta para Carlos Javier. Actualizar al 
   - "Ingresos del día" no existe; se muestra "Ingresos acumulados" (histórico)
   - Filtrado de KPIs financieros por rol pendiente (JWT sin rol)
   - BigDecimal serializado como number (no string) — se formatea solo, nunca se opera
+
+### Sesión 10/12/2026 — T5 Componentes UI base completada
+
+- **Fecha:** 10/12/2026 (noche)
+- **Intervención:** T5 - Componentes UI base (6 nuevos + hook)
+- **Archivos creados (7):**
+  - src/components/{Spinner.tsx, Badge.tsx, Select.tsx, Modal.tsx, Table.tsx, Toast.tsx}
+  - src/hooks/useToast.ts
+- **Button/Input:** NO se tocaron (Login y Dashboard sin regresión) ✅
+- **Validación visual completa en navegador (ruta temporal /ui-test, ya eliminada):**
+  - Spinner: sm/md/lg + color heredado (currentColor) ✅
+  - Badge: 6 variantes (success/warning/danger/info/neutral/[SIMULADO]) ✅
+  - Select: normal + estado error + placeholder ✅
+  - Modal: Tab/Shift+Tab (focus trap), Escape, clic en backdrop, scroll lock, fullscreen móvil ✅
+  - Table: 4 estados (datos, loading, error, empty) + scroll horizontal + tabular-nums ✅
+  - Toast: 4 variantes (success/error/info/warning) + autocierre 5 s + cierre manual ✅
+- **Verificación técnica:** npx tsc -b ✅, npm run lint ✅, npx vite build ✅
+- **Commits realizados:** código T5 (c6927e0), docs (pendiente)
+- **Deuda técnica registrada:**
+  - Cableado global de Toast (provider + errores de API) → T6
+  - Focus trap del Modal es manual (sin librería); revisar con elementos dinámicos
+  - Select nativo: las `<option>` dependen del navegador (solo se estiliza el control)

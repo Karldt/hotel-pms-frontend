@@ -355,3 +355,26 @@ _Documento generado por la IA maestra experta para Carlos Javier. Actualizar al 
   - Cableado global de Toast (provider + errores de API) → T6
   - Focus trap del Modal es manual (sin librería); revisar con elementos dinámicos
   - Select nativo: las `<option>` dependen del navegador (solo se estiliza el control)
+
+### Sesión 10/12/2026 — T6 Manejo 401/403 completada
+
+- **Fecha:** 10/12/2026 (noche)
+- **Intervención:** T6 - Manejo de `401` (redirigir a login) y `403` (mensaje de permiso)
+- **Archivos creados (2):**
+  - src/lib/toastStore.ts (store módulo + useSyncExternalStore, dedupe 3 s, autocierre 5 s)
+  - src/components/ToastHost.tsx (puente store → UI, montado en providers)
+- **Archivos modificados (2):**
+  - src/lib/queryClient.ts (rama 403 dispara `pushToast`; conserva `console.warn`; 401 intacto)
+  - src/app/providers.tsx (`<ToastHost />` como hermano de `RouterProvider`)
+- **Validación visual en navegador (ruta temporal /dev-403, ya eliminada):**
+  - Toast de error aparece abajo-derecha con el mensaje ✅
+  - Autocierre a los 5 s ✅
+  - Reemplazo de mensaje (captura: "Acción restringida: requiere rol ADMIN.") ✅
+  - Sin regresión en Login ni Dashboard ✅
+- **401:** ya funcionaba desde T2-técnica/C3; T6 añade el **403 visible** (antes solo `console.warn`)
+- **Verificación técnica:** npx tsc -b ✅, npm run lint ✅, npx vite build ✅ (sin chunk Dev403Page)
+- **Commits realizados:** código T6 (a87973d), docs (pendiente)
+- **Deuda técnica registrada:**
+  - 404/500/red sin toast global (fuera de alcance de T6)
+  - Focus trap del Modal es manual (sin librería)
+  - Select nativo: las `<option>` dependen del navegador
